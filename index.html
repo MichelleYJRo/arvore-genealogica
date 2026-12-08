@@ -69,8 +69,6 @@ h1{margin:0;font-size:22px;line-height:1.1}
 .card .ph{gap:12px}.card .ph h2{font-size:17px}.card .av{width:52px;height:52px;font-size:16px;margin:0}
 .card .chips{margin:10px 0 0}.card .links{margin-top:10px}.card .links a{padding:6px 10px}
 .card dl.kv{margin-top:10px;font-size:13px}
-.strip{display:flex;gap:4px;margin-top:10px}.strip img,.strip span{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none}
-.strip span{display:flex;align-items:center;justify-content:center;background:#f1edf3;color:var(--deep);font-size:13px;font-weight:700}
 .acts2{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .acts2 button{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #d7cadd;background:#fff;color:var(--deep);font-size:13px;font-weight:600}
 .acts2 .pri{background:var(--deep);color:#fff;border-color:var(--deep)}.acts2 .del{color:#9b2c2c;border-color:#e3b4b4}
@@ -91,12 +89,7 @@ h1{margin:0;font-size:22px;line-height:1.1}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:0;background:var(--deep);color:#fff;font-size:15px;font-weight:600;cursor:pointer;text-align:center}
 .btn.o{background:#fff;border:1px solid #d7cadd;color:var(--deep);font-size:14px}
 .btn:disabled{opacity:.5;cursor:default}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.tile{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f1edf3}
-.tile img{width:100%;height:100%;object-fit:cover;display:block}
-.tile button{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(35,22,41,.72);color:#fff;font-size:18px;line-height:1}
-.add{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;border:2px dashed #c9a6d6;background:#fbf6fc;color:#7a3a8a;font-size:12px;font-weight:600;cursor:pointer}
-.add b{font-size:24px;line-height:1;font-weight:400}
+.rmph{margin-top:8px;min-height:36px;padding:0 10px;border:1px solid #e3b4b4;border-radius:10px;background:#fff;color:#9b2c2c;font-size:13px;font-weight:600}
 .vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .links{display:flex;gap:8px;flex-wrap:wrap}
 .links a{padding:8px 12px;border-radius:10px;border:1px solid #e2d6e7;font-size:13px;color:var(--deep);text-decoration:none}
@@ -202,13 +195,12 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
   </main>
 </div>
 <input type="file" id="fPerfil" class="vh" accept="image/*">
-<input type="file" id="fAlbum" class="vh" accept="image/*" multiple>
 <input type="file" id="fBackup" class="vh" accept="application/json,.json,text/plain,.txt">
 <div class="ov" id="ov" hidden>
   <form class="dlg" id="frm" role="dialog" aria-modal="true" aria-labelledby="dlgT" novalidate>
     <div class="fh">
       <button type="button" class="fav" id="fAv" aria-label="Trocar foto de perfil"><span id="fAvIn"></span><span class="cam" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg></span></button>
-      <div><h2 id="dlgT">Dados do perfil</h2><p class="sub" id="dlgS">Preencha o que quiser compartilhar com a família.</p></div>
+      <div><h2 id="dlgT">Dados do perfil</h2><p class="sub" id="dlgS">Preencha o que quiser compartilhar com a família.</p><button type="button" class="rmph" id="fRm" hidden>Remover foto</button></div>
     </div>
     <label for="fNome">Nome completo *</label>
     <input class="field" id="fNome" required autocomplete="name">
@@ -229,10 +221,9 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
     <p class="small" style="margin:0">Campos livres, como profissão, apelido ou história da família.</p>
     <div id="xrows"></div>
     <button type="button" class="btn o" id="addX" style="margin-top:10px">+ Adicionar campo</button>
-    <div class="fsec"><p class="lab">Álbum de fotos</p><div class="grid" id="fAlb"></div></div>
     <div class="fsec" id="fPriv">
       <p class="lab" style="font-size:14px;color:var(--ink)">Privacidade</p>
-      <p class="small" style="margin:0 0 8px">Quem vê meus dados, álbum e redes sociais</p>
+      <p class="small" style="margin:0 0 8px">Quem vê meus dados e redes sociais</p>
       <div class="pills" id="fPills" role="radiogroup" aria-label="Quem vê meu perfil"></div>
       <p class="small" id="fLvTxt" style="margin-top:-4px"></p>
       <p class="small">1º grau: pais e filhos · 2º: avós, irmãos e netos · 3º: tios, sobrinhos, bisavós</p>
@@ -301,7 +292,7 @@ const KIN = {'1,0':['Pai','Mãe'],'2,0':['Avô','Avó'],'3,0':['Bisavô','Bisav�
 const URLS = new Map(), LOADING = new Set();
 const has = (v) => !!v && URLS.has(v);
 const src = (v) => URLS.get(v) || '';
-const refsOf = (d) => [...new Set(Object.values(d.photos || {}).concat(...Object.values(d.album || {})))].filter(Boolean);
+const refsOf = (d) => [...new Set(Object.values(d.photos || {}))].filter(Boolean);
 const refs = () => refsOf(D);
 let rT = 0;
 const renderSoon = () => { if (!rT) rT = setTimeout(() => { rT = 0; renderTree(); renderCard(); if (!$('ov').hidden) renderFormMedia(); }, 60); };
@@ -534,7 +525,7 @@ function renderCard(){
   const pinned = U.sel === id, own = id === U.V, adm = isAdmin(U.V), owner = id === 'eu', fAdm = isAdmin(id), editing = U.mode === 'editar';
   const canEdit = own || (adm && f.st !== 'conta'), canDel = adm && editing && f.st !== 'conta' && !owner;
   const see = canSee(id);
-  const imgs = see ? (D.album[id] || []).filter(has) : [], nm = esc(first(id)), rel = relTo(U.V, id), links = see ? (f.links || {}) : {};
+  const nm = esc(first(id)), rel = relTo(U.V, id), links = see ? (f.links || {}) : {};
   const role = owner ? 'Dono · administrador' : f.st === 'conta' ? (fAdm ? 'Administrador(a)' : 'Membro com conta') : f.st === 'convite' ? 'Convite pendente' : 'Sem conta';
   let h = `<div class="ph">${avatar(id, false)}<div style="flex:1"><h2>${esc(nameOf(id))}</h2><p class="sub">${esc(rel.label)}${rel.deg ? ' · ' + rel.deg + 'º grau' : rel.deg === null ? ' · afinidade' : ''}</p></div>${pinned ? '<button class="x" data-act="close" aria-label="Fechar">×</button>' : ''}</div>
   <div class="chips"><span class="chip k">${role}</span>${see && fmtDate(f.born) ? `<span class="chip">${fmtDate(f.born)}</span>` : ''}${see && f.city ? `<span class="chip">${esc(f.city)}</span>` : ''}</div>`;
@@ -543,7 +534,6 @@ function renderCard(){
   if (LN.length) h += `<div class="links">${LN.map(([k, l]) => `<a href="${esc(links[k])}" target="_blank" rel="noopener" aria-label="${l}: ${esc(lt(k))}" title="${l}">${esc(lt(k))}</a>`).join('')}</div>`;
   const EX = see ? (f.extra || []).filter(x => x.k && x.v) : [];
   if (EX.length) h += `<dl class="kv">${EX.slice(0, pinned ? 8 : 3).map(x => `<dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd>`).join('')}</dl>`;
-  if (imgs.length) h += `<div class="strip">${imgs.slice(0, 4).map((v, i) => `<img src="${esc(src(v))}" alt="Foto ${i + 1} de ${nm}">`).join('')}${imgs.length > 4 ? `<span>+${imgs.length - 4}</span>` : ''}</div>`;
   if (!see) h += `<p class="hint">${nm} mostra os dados só para ${level(id) === 1 ? 'pais e filhos' : `parentes até o ${level(id)}º grau`}.</p>`;
   if (!pinned) h += `<p class="hint">Clique para ver as opções.</p>`;
   else {
@@ -743,22 +733,19 @@ function askDelete(id){
 }
 
 /* ---------- fotos do formulário ---------- */
-let formPhoto, formAlbum = [], formLevel = 2;
+let formPhoto, formLevel = 2;
 const avHtml = (ph, ini, cls) => `<span class="av ${cls}">${has(ph) ? `<img src="${esc(src(ph))}" alt="">` : esc(ini)}</span>`;
 function renderFormMedia(){
   const id = formId, cls = id ? (id === U.V ? 'eu' : (P(id) ? stOf(id) : 'estatico')) : 'estatico';
   const ph = formPhoto !== undefined ? formPhoto : id && D.photos[id];
   $('fAvIn').innerHTML = avHtml(ph, id && P(id) ? initials(id) : '+', cls);
   $('fAv').setAttribute('aria-label', has(ph) ? 'Trocar foto de perfil' : 'Adicionar foto de perfil');
-  $('fAlb').innerHTML = formAlbum.filter(has).map(v => `<div class="tile"><img src="${esc(src(v))}" alt=""><button type="button" data-fdel="${esc(v)}" aria-label="Remover foto">×</button></div>`).join('') + `<button type="button" class="add" id="fAlbAdd"><b>+</b>Adicionar</button>`;
+  $('fRm').hidden = !ph;
   $('fPills').innerHTML = [1, 2, 3, 'pub'].map(v => `<button type="button" role="radio" aria-checked="${formLevel === v}" class="${formLevel === v ? 'on' : ''}" data-lv="${v}">${v === 'pub' ? 'Público' : 'Até ' + v + 'º'}</button>`).join('');
   $('fLvTxt').textContent = levelTxt(formLevel) + '.';
 }
 $('fAv').onclick = () => $('fPerfil').click();
-$('fAlb').onclick = e => {
-  if (e.target.closest('#fAlbAdd')) { $('fAlbum').click(); return; }
-  const d = e.target.closest('[data-fdel]'); if (d) { formAlbum = formAlbum.filter(v => v !== d.dataset.fdel); renderFormMedia(); }
-};
+$('fRm').onclick = () => { formPhoto = null; renderFormMedia(); };
 $('fPills').onclick = e => { const b = e.target.closest('[data-lv]'); if (b) { formLevel = b.dataset.lv === 'pub' ? 'pub' : +b.dataset.lv; renderFormMedia(); } };
 $('fPerfil').onchange = async e => {
   const fl = e.target.files[0]; e.target.value = '';
@@ -766,13 +753,6 @@ $('fPerfil').onchange = async e => {
   toast('Preparando foto…');
   const id = await store(fl, formId); if (!id) return;
   formPhoto = id; renderFormMedia(); toast('Foto pronta. Toque em Salvar para confirmar.');
-};
-$('fAlbum').onchange = async e => {
-  const files = [...e.target.files]; e.target.value = '';
-  if (!files.length || $('ov').hidden) return;
-  toast(files.length > 1 ? `Preparando ${files.length} fotos…` : 'Preparando foto…');
-  for (const fl of files) { const id = await store(fl, formId); if (id) formAlbum.push(id); }
-  renderFormMedia(); toast('Fotos prontas. Toque em Salvar para confirmar.');
 };
 
 /* ---------- formulário ---------- */
@@ -795,7 +775,7 @@ function openForm(id, nw){
   $('fGen').value = nw ? REL[nw.rel][1] : (f.g || 'n');
   $('fIg').value = unlink('ig', L.ig); $('fFb').value = unlink('fb', L.fb); $('fLi').value = unlink('li', L.li); $('fOut').value = unlink('out', L.out);
   $('xrows').innerHTML = (f.extra && f.extra.length ? f.extra : [{k: '', v: ''}]).map(x => xrow(x.k, x.v)).join('');
-  formPhoto = undefined; formAlbum = id ? [...(D.album[id] || [])] : []; formLevel = level(id || U.V);
+  formPhoto = undefined; formLevel = level(id || U.V);
   $('fPriv').hidden = id !== U.V;
   renderFormMedia();
   $('ov').hidden = false; sync(); $('fNome').focus();
@@ -823,9 +803,9 @@ $('frm').onsubmit = e => {
   const tid = formNew ? U.sel : formId;
   const before = [D.photos[tid]].concat(D.album[tid] || []).filter(Boolean);
   if (formPhoto !== undefined) { if (formPhoto) D.photos[tid] = formPhoto; else delete D.photos[tid]; }
-  D.album[tid] = formAlbum; if (!formAlbum.length) delete D.album[tid];
+  delete D.album[tid]; /* álbum foi retirado: limpa fotos antigas de álbum desta pessoa */
   if (tid === U.V) P(tid).vis = {nivel: formLevel};
-  const after = new Set([D.photos[tid]].concat(D.album[tid] || []));
+  const after = new Set([D.photos[tid]]);
   before.filter(v => !after.has(v)).forEach(dropPhoto);
   closeForm(); render(); save(); toast(msg);
 };
