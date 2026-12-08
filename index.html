@@ -52,6 +52,16 @@ h1{margin:0;font-size:22px;line-height:1.1}
 .view.drag{cursor:grabbing}
 .world{position:absolute;left:0;top:0;transform-origin:0 0}
 .ln{position:absolute;background:#c9b4d4;border-radius:2px}
+.ln.dash{background:repeating-linear-gradient(90deg,#b79cc4 0 7px,transparent 7px 12px)}
+.ln.dashv{background:repeating-linear-gradient(180deg,#b79cc4 0 7px,transparent 7px 12px)}
+.rq{margin:0 0 8px}
+.rlist{display:flex;flex-direction:column;gap:6px}
+.rgrp{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--mut)}
+.ropt{display:block;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #e2d6e7;background:#fff;color:var(--deep);font-size:14px;font-weight:600;text-align:left}
+.ropt small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.ropt:disabled{opacity:.55;cursor:not-allowed}
+.unrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;margin-top:6px;font-size:13px;color:#4b4150}
+.unrow .field{margin:0;height:40px;font-size:14px}
 .node{position:absolute;width:128px;padding:0;border:0;background:transparent;text-align:center;transition:transform .15s}
 .node:hover{transform:scale(1.07)}
 .av{display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:18px;overflow:hidden;flex:none;border:2px solid #cfc6d4;background:#f1edf3;color:#5d5463}
@@ -104,9 +114,6 @@ p.t{margin:0 0 10px;font-size:14px;color:#4b4150}
 .badge{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;background:#efe2f3;color:#7a3a8a;font-size:10px;font-weight:700;vertical-align:1px}
 .empty{position:absolute;left:50%;top:24px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:20px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 32px rgba(58,24,74,.12)}
 .empty h2{margin:0 0 6px;font-size:20px}.empty p{margin:0;font-size:14px;color:#4b4150}
-.relg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.relg button{height:44px;border-radius:10px;border:1px solid #e2d6e7;background:#fff;color:var(--deep);font-size:14px;font-weight:600}
-.relg button:disabled{opacity:.45;cursor:not-allowed}
 .status{font-size:12px;font-weight:600;color:var(--mut);padding:4px 10px;border-radius:999px;background:#f4f2f5;white-space:nowrap}
 .status.ok{color:#2f6b3a;background:#e9f4ec}.status.err{color:#9b2c2c;background:#fbeaea}.status.wait{color:#6b4e00;background:#fff4d6}
 .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(35,22,41,.45)}
@@ -189,6 +196,7 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
         <span><i class="dot" style="background:#4a2160"></i>Tem conta</span>
         <span><i class="dot" style="border:2px dashed #a23bb5"></i>Convite pendente</span>
         <span><i class="dot" style="background:#f1edf3;border:2px solid #cfc6d4"></i>Sem conta</span>
+        <span><i style="width:22px;height:2px;background:repeating-linear-gradient(90deg,#b79cc4 0 5px,transparent 5px 8px)"></i>Separados ou adoção</span>
       </div>
       <aside class="card" id="card" hidden></aside>
     </div>
@@ -359,18 +367,45 @@ function kin(from){
   }
   return res;
 }
+const parentsOf = (id) => [...new Set(famsAsChild(id).flatMap(([, f]) => f.parents))];
+const curSpouses = (id) => [...new Set(famsAsParent(id).filter(([, f]) => f.tipo !== 'ex').flatMap(([, f]) => f.parents).filter(x => x !== id))];
+const siblingsOf = (id) => { const ps = parentsOf(id); return ids().filter(o => o !== id && parentsOf(o).some(p => ps.includes(p))); };
 function relTo(viewer, id){
   if (id === viewer) return {label: 'Você', deg: 0};
-  const k = kin(viewer)[id];
   const g = (P(id) && P(id).g) || 'n';
+  const G = (m, f, n) => g === 'm' ? m : g === 'f' ? f : (n || m + '/' + f.toLowerCase());
+  /* relações diretas: pais, filhos (adotivos ou não) e uniões */
+  for (const [, f] of famsAsChild(viewer)) if (f.parents.includes(id)) return {label: (f.adot || []).includes(viewer) ? G('Pai adotivo', 'Mãe adotiva') : G('Pai', 'Mãe'), deg: 1};
+  for (const [, f] of famsAsParent(viewer)) if (f.children.includes(id)) return {label: (f.adot || []).includes(id) ? G('Filho adotivo', 'Filha adotiva') : G('Filho', 'Filha'), deg: 1};
+  const uni = famsAsParent(viewer).find(([, f]) => f.parents.includes(id));
+  if (uni) { const t = uni[1].tipo; return {label: t === 'ex' ? G('Ex-marido', 'Ex-esposa', 'Ex-cônjuge') : t === 'uniao' ? G('Companheiro', 'Companheira', 'Companheiro(a)') : G('Marido', 'Esposa', 'Cônjuge'), deg: null}; }
+  /* irmãos e meio-irmãos: dividem pai ou mãe; irmão inteiro é filho da mesma família */
+  const myP = parentsOf(viewer), idP = parentsOf(id);
+  if (idP.some(p => myP.includes(p))) {
+    const same = famsAsChild(viewer).some(([a]) => famsAsChild(id).some(([b]) => a === b));
+    return {label: same ? G('Irmão', 'Irmã') : G('Meio-irmão', 'Meia-irmã'), deg: 2};
+  }
+  /* padrasto/madrasta e enteados */
+  if (myP.some(p => curSpouses(p).includes(id))) return {label: G('Padrasto', 'Madrasta'), deg: null};
+  if (idP.some(p => curSpouses(viewer).includes(p))) return {label: G('Enteado', 'Enteada'), deg: null};
+  if (myP.some(p => spouses(p).includes(id))) return {label: G('Ex-padrasto', 'Ex-madrasta'), deg: null};
+  if (idP.some(p => spouses(viewer).includes(p))) return {label: G('Ex-enteado', 'Ex-enteada'), deg: null};
+  /* parentes de sangue */
+  const K = kin(viewer), k = K[id];
   if (k) {
     const t = KIN[k.u + ',' + k.d];
-    const label = t ? (g === 'm' ? t[0] : g === 'f' ? t[1] : t[0] + '/' + t[1].toLowerCase()) : `Parente de ${k.u + k.d}º grau`;
-    return {label, deg: k.u + k.d};
+    return {label: t ? G(t[0], t[1]) : `Parente de ${k.u + k.d}º grau`, deg: k.u + k.d};
   }
-  if (spouses(id).includes(viewer)) return {label: 'Cônjuge', deg: null};
-  const sp = spouses(id).find(s => kin(viewer)[s]);
-  return {label: sp ? `Cônjuge de ${first(sp)}` : 'Parente por afinidade', deg: null};
+  /* afinidade */
+  const mySp = spouses(viewer);
+  if (mySp.some(s => parentsOf(s).includes(id))) return {label: G('Sogro', 'Sogra'), deg: null};
+  if (famsAsParent(viewer).some(([, f]) => f.children.some(c => spouses(c).includes(id)))) return {label: G('Genro', 'Nora'), deg: null};
+  if (mySp.some(s => siblingsOf(s).includes(id)) || siblingsOf(viewer).some(s => spouses(s).includes(id))) return {label: G('Cunhado', 'Cunhada'), deg: null};
+  const sp = curSpouses(id).find(s => K[s]);
+  if (sp) { const t = KIN[K[sp].u + ',' + K[sp].d]; return {label: t ? `${G(t[0], t[1])} por afinidade` : `Cônjuge de ${first(sp)}`, deg: null}; }
+  const ex = spouses(id).find(s => K[s] || mySp.includes(s));
+  if (ex) return {label: `Ex-cônjuge de ${first(ex)}`, deg: null};
+  return {label: 'Parente por afinidade', deg: null};
 }
 /* privacidade: quem tem conta escolhe até que grau os dados aparecem */
 function canSee(id){
@@ -434,8 +469,9 @@ function layout(){
       if (!pick) continue;
       const [host, guest, hu, gu] = pick, i = hu.indexOf(host);
       let side = P(host).g === 'f' && P(guest).g !== 'f' ? 'L' : 'R';
-      if (side === 'R' && i === hu.length - 1 && hu.lockR) side = 'L';
-      if (side === 'L' && i === 0 && hu.lockL) side = 'R';
+      /* não separa um casal que já está lado a lado (ex.: pai, mãe e madrasta) */
+      const sp = new Set(spouses(host)), nb = (sd) => hu[sd === 'R' ? i + 1 : i - 1];
+      if (nb(side) && sp.has(nb(side))) side = side === 'R' ? 'L' : 'R';
       hu.splice(side === 'R' ? i + 1 : i, 0, guest);
       units.splice(units.indexOf(gu), 1); unitOf[guest] = hu;
     }
@@ -460,18 +496,19 @@ function layout(){
   return pos;
 }
 function connectors(pos){
-  const L = [], h = (x1, x2, y) => { if (x2 < x1) [x1, x2] = [x2, x1]; if (x2 - x1 > 0.5) L.push([x1, y - 1, x2 - x1, 2]); }, v = (x, y1, y2) => { if (y2 > y1) L.push([x - 1, y1, 2, y2 - y1]); };
+  /* linhas tracejadas: casal separado e filho adotivo */
+  const L = [], h = (x1, x2, y, c) => { if (x2 < x1) [x1, x2] = [x2, x1]; if (x2 - x1 > 0.5) L.push([x1, y - 1, x2 - x1, 2, c || '']); }, v = (x, y1, y2, c) => { if (y2 > y1) L.push([x - 1, y1, 2, y2 - y1, c || '']); };
   for (const f of Object.values(D.fams)) {
     const ps = f.parents.filter(p => pos[p]), cs = f.children.filter(c => pos[c]);
     let ax = null, ay = null;
-    if (ps.length === 2) { const [a, b] = ps.map(p => pos[p]).sort((m, n) => m.cx - n.cx); h(a.cx + 32, b.cx - 32, a.cy); ax = (a.cx + b.cx) / 2; ay = a.cy; }
+    if (ps.length === 2) { const [a, b] = ps.map(p => pos[p]).sort((m, n) => m.cx - n.cx); h(a.cx + 32, b.cx - 32, a.cy, f.tipo === 'ex' ? 'dash' : ''); ax = (a.cx + b.cx) / 2; ay = a.cy; }
     else if (ps.length === 1) { ax = pos[ps[0]].cx; ay = pos[ps[0]].cy + 76; }
     if (!cs.length) continue;
     const cy = pos[cs[0]].cy, bar = cy - 78;
     const xs = cs.map(c => pos[c].cx);
     if (ax != null) { v(ax, ay, bar); xs.push(ax); }
     if (xs.length > 1) h(Math.min(...xs), Math.max(...xs), bar);
-    if (ax != null || cs.length > 1) cs.forEach(c => v(pos[c].cx, bar, cy - 32));
+    if (ax != null || cs.length > 1) cs.forEach(c => v(pos[c].cx, bar, cy - 32, (f.adot || []).includes(c) ? 'dashv' : ''));
   }
   return L;
 }
@@ -519,7 +556,7 @@ function renderTree(){
   if (!adm) U.mode = 'ver';
   POS = layout();
   const all = Object.keys(POS);
-  $('world').innerHTML = connectors(POS).map(a => `<div class="ln" style="${lnS(a)}"></div>`).join('') +
+  $('world').innerHTML = connectors(POS).map(a => `<div class="ln ${a[4]}" style="${lnS(a)}"></div>`).join('') +
     all.map(id => { const r = relTo(U.V, id).label; return `<button class="node" data-pick="${id}" aria-label="${esc(nameOf(id))}, ${esc(r)}${isAdmin(id) ? ', administrador' : ''}" style="left:${POS[id].cx - 64}px;top:${POS[id].cy - 32}px">${avatar(id, U.sel === id)}<span class="nm">${esc(first(id))}${isAdmin(id) ? '<span class="badge">ADM</span>' : ''}</span><span class="rl">${esc(id === 'eu' && U.V !== 'eu' ? 'Dono da árvore' : r)}</span></button>`; }).join('');
   const contas = all.filter(id => stOf(id) === 'conta');
   $('sub').textContent = all.length === 1 ? 'Só você por enquanto · adicione seus parentes' : `${all.length} pessoas · ${contas.length} com conta própria · arraste para navegar`;
@@ -560,8 +597,11 @@ function renderCard(){
     if (canDel) b.push(`<button class="del" data-act="delete">Excluir</button>`);
     if (b.join('')) h += `<div class="acts2">${b.join('')}</div>`;
     if (cardMode === 'add' && adm && editing) {
-      const cf = childFam(id), full = cf && cf[1].parents.length >= 2;
-      h += `<div class="sec" style="margin-top:12px"><p class="lab">Adicionar parente de ${nm}</p><div class="relg">${[['pai','Pai'],['mae','Mãe'],['irmao','Irmão'],['irma','Irmã'],['filho','Filho'],['filha','Filha'],['conj','Cônjuge']].map(([k, l]) => `<button data-addrel="${k}"${(k === 'pai' || k === 'mae') && full ? ' disabled' : ''}>+ ${l}</button>`).join('')}</div>${full ? '<p class="small">Pai e mãe já cadastrados.</p>' : ''}</div>`;
+      h += `<div class="sec" style="margin-top:12px"><label class="lab" for="relq" style="display:block">Adicionar parente de ${nm}</label><input id="relq" class="field rq" type="search" placeholder="Buscar: madrasta, enteado, meio-irmão…" autocomplete="off"><div class="rlist" id="rlist">${relList(id, '')}</div></div>`;
+    }
+    if (adm && editing) {
+      const un = famsAsParent(id).filter(([, f]) => f.parents.length === 2);
+      if (un.length) h += `<div class="sec" style="margin-top:12px"><p class="lab">Relacionamentos de ${nm}</p>${un.map(([fid, f]) => { const o = f.parents.find(p => p !== id); return `<label class="unrow"><span>Com ${esc(first(o))}</span><select class="field" data-uni="${fid}" aria-label="Relacionamento com ${esc(first(o))}">${[['', 'Casados'], ['uniao', 'União estável'], ['ex', 'Separados']].map(([v, l]) => `<option value="${v}"${(f.tipo || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`; }).join('')}</div>`;
     }
     if (cardMode === 'inv' && f.st === 'estatico' && adm) h += `<div class="sec" style="margin-top:12px"><label for="em" class="lab" style="display:block">E-mail de ${nm}</label><input id="em" class="field" type="email" inputmode="email" placeholder="nome@email.com" autocomplete="off"><p class="small" style="margin:0 0 10px">${nm} vai entrar no app com esse e-mail (conta Google ou e-mail e senha).</p><button class="btn" data-act="invite">Registrar convite</button></div>`;
     if (f.st === 'convite') h += `<p class="hint">Convite para ${esc(f.inv || '')}. Mande o link do app para ${nm} e peça para entrar com esse e-mail. Ao aceitar, ${nm} passa a cuidar do próprio perfil.</p>`;
@@ -662,6 +702,13 @@ $('card').addEventListener('pointerenter', () => clearTimeout(hideT));
 $('card').addEventListener('pointerleave', () => { if (!U.sel) hideT = setTimeout(() => { hoverId = null; renderCard(); }, 160); });
 $('card').addEventListener('keydown', e => { if (e.key === 'Escape') { U.sel = null; cardMode = null; render(); } });
 
+$('card').addEventListener('input', e => { if (e.target.id === 'relq' && U.sel) $('rlist').innerHTML = relList(U.sel, e.target.value); });
+$('card').addEventListener('change', e => {
+  const s = e.target.closest('[data-uni]'); if (!s || !isAdmin(U.V)) return;
+  const f = D.fams[s.dataset.uni]; if (!f) return;
+  if (s.value) f.tipo = s.value; else delete f.tipo;
+  render(); save(); toast('Relacionamento atualizado.');
+});
 $('card').addEventListener('click', async e => {
   e.stopPropagation(); /* o cartão se redesenha; sem isso o toque chega à árvore como "toque fora" e fecha o cartão */
   const id = U.sel, f = P(id); if (!f) return;
@@ -697,16 +744,130 @@ $('card').addEventListener('click', async e => {
 });
 
 /* ---------- adicionar parente ---------- */
-function addRelative(rel, anchor, pid){
-  const fams = D.fams;
-  const ensureChildFam = (x) => { let cf = childFam(x); if (!cf) { const fid = newId(); fams[fid] = {parents: [], children: [x]}; cf = [fid, fams[fid]]; } return cf[1]; };
-  if (rel === 'pai' || rel === 'mae') { const f = ensureChildFam(anchor); if (f.parents.length >= 2) return false; f.parents.push(pid); }
-  else if (rel === 'irmao' || rel === 'irma') ensureChildFam(anchor).children.push(pid);
-  else if (rel === 'filho' || rel === 'filha') { const pf = famsAsParent(anchor); if (pf.length) pf[pf.length - 1][1].children.push(pid); else fams[newId()] = {parents: [anchor], children: [pid]}; }
-  else if (rel === 'conj') { const solo = famsAsParent(anchor).find(([, f]) => f.parents.length === 1); if (solo) solo[1].parents.push(pid); else fams[newId()] = {parents: [anchor, pid], children: []}; }
-  return true;
+/* [chave, nome, gênero, grupo, outras palavras para a busca, explicação] */
+const REL_OPTS = [
+  ['pai', 'Pai', 'm', 'Pais e avós', 'biologico', ''],
+  ['mae', 'Mãe', 'f', 'Pais e avós', 'biologica', ''],
+  ['padrasto', 'Padrasto', 'm', 'Pais e avós', 'marido da mae', 'Marido da mãe, sem ser o pai'],
+  ['madrasta', 'Madrasta', 'f', 'Pais e avós', 'esposa do pai', 'Esposa do pai, sem ser a mãe'],
+  ['pai_adot', 'Pai adotivo', 'm', 'Pais e avós', 'adocao', 'Por adoção'],
+  ['mae_adot', 'Mãe adotiva', 'f', 'Pais e avós', 'adocao', 'Por adoção'],
+  ['avo_p', 'Avô paterno', 'm', 'Pais e avós', 'vovo', 'Pai do pai'],
+  ['avoa_p', 'Avó paterna', 'f', 'Pais e avós', 'vovo', 'Mãe do pai'],
+  ['avo_m', 'Avô materno', 'm', 'Pais e avós', 'vovo', 'Pai da mãe'],
+  ['avoa_m', 'Avó materna', 'f', 'Pais e avós', 'vovo', 'Mãe da mãe'],
+  ['irmao', 'Irmão', 'm', 'Irmãos e tios', '', 'Mesmo pai e mesma mãe'],
+  ['irma', 'Irmã', 'f', 'Irmãos e tios', '', 'Mesmo pai e mesma mãe'],
+  ['mirmao_p', 'Meio-irmão por parte de pai', 'm', 'Irmãos e tios', 'meio irmao', 'Só o pai em comum'],
+  ['mirma_p', 'Meia-irmã por parte de pai', 'f', 'Irmãos e tios', 'meia irma', 'Só o pai em comum'],
+  ['mirmao_m', 'Meio-irmão por parte de mãe', 'm', 'Irmãos e tios', 'meio irmao', 'Só a mãe em comum'],
+  ['mirma_m', 'Meia-irmã por parte de mãe', 'f', 'Irmãos e tios', 'meia irma', 'Só a mãe em comum'],
+  ['tio_p', 'Tio paterno', 'm', 'Irmãos e tios', '', 'Irmão do pai'],
+  ['tia_p', 'Tia paterna', 'f', 'Irmãos e tios', '', 'Irmã do pai'],
+  ['tio_m', 'Tio materno', 'm', 'Irmãos e tios', '', 'Irmão da mãe'],
+  ['tia_m', 'Tia materna', 'f', 'Irmãos e tios', '', 'Irmã da mãe'],
+  ['marido', 'Marido', 'm', 'Cônjuges', 'conjuge casado esposo', ''],
+  ['esposa', 'Esposa', 'f', 'Cônjuges', 'conjuge casada mulher', ''],
+  ['conj', 'Cônjuge', 'n', 'Cônjuges', 'casado', ''],
+  ['companheiro', 'Companheiro', 'm', 'Cônjuges', 'namorado parceiro uniao', 'União estável'],
+  ['companheira', 'Companheira', 'f', 'Cônjuges', 'namorada parceira uniao', 'União estável'],
+  ['ex_marido', 'Ex-marido', 'm', 'Cônjuges', 'divorciado separado ex conjuge', 'Separados'],
+  ['ex_esposa', 'Ex-esposa', 'f', 'Cônjuges', 'divorciada separada ex conjuge', 'Separados'],
+  ['filho', 'Filho', 'm', 'Filhos', 'biologico', ''],
+  ['filha', 'Filha', 'f', 'Filhos', 'biologica', ''],
+  ['filho_adot', 'Filho adotivo', 'm', 'Filhos', 'adocao', 'Por adoção'],
+  ['filha_adot', 'Filha adotiva', 'f', 'Filhos', 'adocao', 'Por adoção'],
+  ['enteado', 'Enteado', 'm', 'Filhos', 'filho do conjuge', 'Filho do cônjuge'],
+  ['enteada', 'Enteada', 'f', 'Filhos', 'filha do conjuge', 'Filha do cônjuge']
+];
+const REL = Object.fromEntries(REL_OPTS.map(o => [o[0], [o[1], o[2]]]));
+const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+/* como ligar o novo parente a x. Devolve {err} ou {ok(pid)}; só muda os dados quando ok() é chamado */
+function relPlan(rel, x){
+  const fams = D.fams, nx = first(x);
+  const bio = (y) => famsAsChild(y).find(([, f]) => !(f.adot || []).includes(y));
+  const parentBy = (y, g) => { const b = bio(y); return b ? b[1].parents.find(p => P(p) && P(p).g === g) || null : null; };
+  const ensureBio = (y) => { let b = bio(y); if (!b) { const fid = newId(); fams[fid] = {parents: [], children: [y]}; b = [fid, fams[fid]]; } return b[1]; };
+  const newFam = (f) => { fams[newId()] = f; };
+  const union = (tipo) => ({ok: pid => {
+    const solo = famsAsParent(x).find(([, f]) => f.parents.length === 1);
+    if (solo) solo[1].parents.push(pid); else newFam({parents: [x, pid], children: []});
+    const f = famsAsParent(x).find(([, ff]) => ff.parents.includes(pid))[1];
+    if (tipo) f.tipo = tipo;
+  }});
+  const child = (adot) => ({ok: pid => {
+    const mine = famsAsParent(x), withSp = mine.filter(([, f]) => f.parents.length === 2 && f.tipo !== 'ex');
+    const f = withSp.length ? withSp[withSp.length - 1][1] : mine.find(([, ff]) => ff.parents.length === 1)?.[1];
+    if (f) { f.children.push(pid); if (adot) (f.adot ||= []).push(pid); }
+    else newFam(adot ? {parents: [x], children: [pid], adot: [pid]} : {parents: [x], children: [pid]});
+  }});
+  const half = (g) => {
+    const par = parentBy(x, g);
+    if (!par) return {err: `Cadastre primeiro ${g === 'm' ? 'o pai' : 'a mãe'} de ${nx}.`};
+    return {ok: pid => {
+      const other = famsAsParent(par).find(([, f]) => f.parents.length === 1 && !f.children.includes(x));
+      if (other) other[1].children.push(pid); else newFam({parents: [par], children: [pid]});
+    }};
+  };
+  const viaParent = (g, sub) => {
+    const par = parentBy(x, g);
+    if (!par) return {err: `Cadastre primeiro ${g === 'm' ? 'o pai' : 'a mãe'} de ${nx}.`};
+    return relPlan(sub, par);
+  };
+  switch (rel) {
+    case 'pai': case 'mae': {
+      const b = bio(x); if (b && b[1].parents.length >= 2) return {err: `${nx} já tem pai e mãe cadastrados.`};
+      return {ok: pid => ensureBio(x).parents.push(pid)};
+    }
+    case 'pai_adot': case 'mae_adot': return {ok: pid => {
+      const a = famsAsChild(x).find(([, f]) => (f.adot || []).includes(x) && f.parents.length < 2);
+      if (a) a[1].parents.push(pid); else newFam({parents: [pid], children: [x], adot: [x]});
+    }};
+    case 'padrasto': case 'madrasta': {
+      const b = bio(x), ps = b ? b[1].parents : [];
+      const par = ps.find(p => P(p).g === (rel === 'madrasta' ? 'm' : 'f')) || (ps.length === 1 ? ps[0] : null);
+      if (!par) return {err: `Cadastre primeiro ${rel === 'madrasta' ? 'o pai' : 'a mãe'} de ${nx}.`};
+      return {ok: pid => newFam({parents: [par, pid], children: []})};
+    }
+    case 'avo_p': return viaParent('m', 'pai');
+    case 'avoa_p': return viaParent('m', 'mae');
+    case 'avo_m': return viaParent('f', 'pai');
+    case 'avoa_m': return viaParent('f', 'mae');
+    case 'irmao': case 'irma': return {ok: pid => ensureBio(x).children.push(pid)};
+    case 'mirmao_p': case 'mirma_p': return half('m');
+    case 'mirmao_m': case 'mirma_m': return half('f');
+    case 'tio_p': return viaParent('m', 'irmao');
+    case 'tia_p': return viaParent('m', 'irma');
+    case 'tio_m': return viaParent('f', 'irmao');
+    case 'tia_m': return viaParent('f', 'irma');
+    case 'marido': case 'esposa': case 'conj': return union('');
+    case 'companheiro': case 'companheira': return union('uniao');
+    case 'ex_marido': case 'ex_esposa': return union('ex');
+    case 'filho': case 'filha': return child(false);
+    case 'filho_adot': case 'filha_adot': return child(true);
+    case 'enteado': case 'enteada': {
+      const sp = curSpouses(x);
+      if (!sp.length) return {err: `Cadastre primeiro o cônjuge de ${nx}.`};
+      const s = sp[sp.length - 1];
+      return {ok: pid => {
+        const solo = famsAsParent(s).find(([, f]) => f.parents.length === 1);
+        if (solo) solo[1].children.push(pid); else newFam({parents: [s], children: [pid]});
+      }};
+    }
+  }
+  return {err: 'Parentesco desconhecido.'};
 }
-const REL = {pai: ['Pai', 'm'], mae: ['Mãe', 'f'], irmao: ['Irmão', 'm'], irma: ['Irmã', 'f'], filho: ['Filho', 'm'], filha: ['Filha', 'f'], conj: ['Cônjuge', 'n']};
+function relList(x, q){
+  const n = norm(q.trim());
+  let out = '', grp = '';
+  for (const [k, l, , gname, al, hint] of REL_OPTS) {
+    if (n && !norm(`${l} ${al} ${hint} ${gname}`).includes(n)) continue;
+    if (gname !== grp) { grp = gname; out += `<p class="rgrp">${gname}</p>`; }
+    const r = relPlan(k, x), sub = r.err || hint;
+    out += `<button class="ropt" data-addrel="${k}"${r.err ? ' disabled' : ''}>+ ${l}${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
+  }
+  return out || '<p class="small">Nada encontrado. Para netos, sobrinhos e primos, toque na pessoa do meio (filho, irmão ou tio) e adicione a partir dela.</p>';
+}
 
 /* ---------- confirmação ---------- */
 let confirmFn = null;
@@ -740,6 +901,7 @@ function askDelete(id){
     delete D.people[id]; delete D.photos[id]; delete D.album[id];
     for (const [fid, f] of Object.entries(D.fams)) {
       f.parents = f.parents.filter(x => x !== id); f.children = f.children.filter(x => x !== id);
+      if (f.adot) { f.adot = f.adot.filter(x => x !== id); if (!f.adot.length) delete f.adot; }
       if (f.parents.length + f.children.length < 2) delete D.fams[fid];
     }
     U.sel = null; render(); save(); toast(`${nm} foi excluído(a) da árvore.`);
@@ -811,7 +973,9 @@ $('frm').onsubmit = e => {
   if (formNew) {
     const pid = newId();
     D.people[pid] = {...data, st: 'estatico'};
-    if (!addRelative(formNew.rel, formNew.anchor, pid)) { delete D.people[pid]; toast('Essa pessoa já tem pai e mãe cadastrados.'); return; }
+    const plan = relPlan(formNew.rel, formNew.anchor);
+    if (plan.err) { delete D.people[pid]; toast(plan.err); return; }
+    plan.ok(pid);
     U.sel = pid; msg = `${first(pid)} foi adicionado(a) à árvore.`;
   } else Object.assign(P(formId), data);
   const tid = formNew ? U.sel : formId;
