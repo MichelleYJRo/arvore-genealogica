@@ -425,6 +425,20 @@ function layout(){
         break;
       }
     }
+    /* cônjuge que não tem irmãos nesta geração entra colado na pessoa, mesmo no meio da fileira de irmãos */
+    for (const a of row) for (const s of spouses(a)) {
+      if (gen[s] !== g) continue;
+      const ua = unitOf[a], us = unitOf[s];
+      if (ua === us) continue;
+      const pick = us.length === 1 ? [a, s, ua, us] : ua.length === 1 ? [s, a, us, ua] : null;
+      if (!pick) continue;
+      const [host, guest, hu, gu] = pick, i = hu.indexOf(host);
+      let side = P(host).g === 'f' && P(guest).g !== 'f' ? 'L' : 'R';
+      if (side === 'R' && i === hu.length - 1 && hu.lockR) side = 'L';
+      if (side === 'L' && i === 0 && hu.lockL) side = 'R';
+      hu.splice(side === 'R' ? i + 1 : i, 0, guest);
+      units.splice(units.indexOf(gu), 1); unitOf[guest] = hu;
+    }
     const key = (u) => { const ks = u.map(keyFn).filter(v => v != null); return ks.length ? ks.reduce((a, b) => a + b, 0) / ks.length : u.reduce((a, id) => a + X[id], 0) / u.length; };
     units.forEach(u => u.k = key(u));
     units.sort((a, b) => a.k - b.k);
