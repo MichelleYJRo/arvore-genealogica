@@ -177,7 +177,7 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
       </div>
     </header>
     <div class="as" id="asb" hidden></div>
-    <div class="banner" id="banner" hidden>Modo edição: toque nos círculos tracejados para adicionar parentes. Toque em alguém para convidar, editar dados ou excluir.</div>
+    <div class="banner" id="banner" hidden>Modo edição: toque em alguém e depois em "+ Parente" para adicionar pai, mãe, irmãos, filhos ou cônjuge. No mesmo cartão você convida, edita dados ou exclui.</div>
     <div class="view" id="view">
       <div class="world" id="world"></div>
       <div class="empty" id="empty" hidden>
@@ -616,6 +616,7 @@ $('card').addEventListener('pointerleave', () => { if (!U.sel) hideT = setTimeou
 $('card').addEventListener('keydown', e => { if (e.key === 'Escape') { U.sel = null; cardMode = null; render(); } });
 
 $('card').addEventListener('click', e => {
+  e.stopPropagation(); /* o cartão se redesenha; sem isso o toque chega à árvore como "toque fora" e fecha o cartão */
   const id = U.sel, f = P(id); if (!f) return;
   const ar = e.target.closest('[data-addrel]'); if (ar && !ar.disabled) { openForm(null, {rel: ar.dataset.addrel, anchor: id}); return; }
   const a = e.target.closest('[data-act]')?.dataset.act;
