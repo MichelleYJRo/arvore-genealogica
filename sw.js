@@ -1,6 +1,6 @@
 // Guarda o app no celular para abrir sem internet.
 // Ao mudar index.html, aumente o número da versão para o celular baixar a nova.
-const CACHE = 'arvore-genealogica-v2';
+const CACHE = 'arvore-genealogica-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -23,8 +23,10 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match('index.html')));
     return;
   }
-  // Arquivos do app e a fonte Figtree: cache primeiro, guarda o que vier da rede.
-  if (url.origin === location.origin || url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com')) {
+  // Arquivos do app, a fonte Figtree e a biblioteca do Firebase (versão fixa): cache primeiro.
+  // Login e banco (googleapis.com) nunca passam pelo cache.
+  const firebaseLib = url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/');
+  if (url.origin === location.origin || firebaseLib || url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com')) {
     e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => {
       if (r.ok || r.type === 'opaque') { const c = r.clone(); caches.open(CACHE).then(k => k.put(e.request, c)); }
       return r;

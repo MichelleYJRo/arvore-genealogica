@@ -1,0 +1,93 @@
+rules_version = '2';
+// Regras do banco da Árvore Genealógica.
+// Cole este arquivo inteiro em: Firebase > Firestore Database > Regras > Publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function verified() { return request.auth.token.email_verified == true; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function treeAdmin(tid) {
+      let tr = get(/databases/$(database)/documents/arvores/$(tid)).data;
+      return tr.owner == request.auth.uid
+        || (request.auth.uid in tr.uids && tr.people[tr.membros[request.auth.uid]].get('adm', false) == true);
+    }
+
+    // Uma árvore: dados da família + quem participa (uids / membros: uid -> pessoa).
+    match /arvores/{t} {
+      function d() { return resource.data; }
+      function nd() { return request.resource.data; }
+      function isMember() { return signedIn() && request.auth.uid in d().uids; }
+      function myPid() { return d().membros[request.auth.uid]; }
+      function isOwner() { return signedIn() && d().owner == request.auth.uid; }
+      function isAdmin() {
+        return isOwner() || (isMember() && d().people[myPid()].get('adm', false) == true && d().people[myPid()].st == 'conta');
+      }
+      function changed(f) { return nd().get(f, {}).diff(d().get(f, {})).affectedKeys(); }
+      function topChanged() { return nd().diff(d()).affectedKeys(); }
+
+      // Administrador: mexe nos dados da família, mas não em quem participa nem no dono.
+      function adminOk() { return topChanged().hasOnly(['people', 'fams', 'photos', 'album']); }
+
+      // Membro comum: só o próprio perfil, sem se promover a administrador.
+      function memberOk() {
+        return topChanged().hasOnly(['people', 'photos', 'album'])
+          && changed('people').hasOnly([myPid()])
+          && changed('photos').hasOnly([myPid()])
+          && changed('album').hasOnly([myPid()])
+          && nd().people[myPid()].get('adm', false) == d().people[myPid()].get('adm', false)
+          && nd().people[myPid()].st == d().people[myPid()].st;
+      }
+
+      // Convidado aceitando: entra na árvore e assume só o perfil para o qual foi convidado.
+      function invite() { return get(/databases/$(database)/documents/convites/$(myEmail())).data; }
+      function acceptOk() {
+        return signedIn() && verified() && !(request.auth.uid in d().uids)
+          && exists(/databases/$(database)/documents/convites/$(myEmail()))
+          && invite().arvore == t
+          && topChanged().hasOnly(['uids', 'membros', 'people'])
+          && nd().uids.toSet() == d().uids.toSet().union([request.auth.uid].toSet())
+          && nd().uids.size() == d().uids.size() + 1
+          && nd().membros.diff(d().membros).affectedKeys().hasOnly([request.auth.uid])
+          && nd().membros[request.auth.uid] == invite().pid
+          && changed('people').hasOnly([invite().pid])
+          && d().people[invite().pid].st == 'convite'
+          && nd().people[invite().pid].st == 'conta';
+      }
+
+      allow read: if isMember();
+      allow create: if signedIn() && verified()
+        && nd().owner == request.auth.uid
+        && nd().uids == [request.auth.uid]
+        && nd().membros.keys().hasOnly([request.auth.uid])
+        && nd().membros[request.auth.uid] == 'eu'
+        && nd().people.eu.st == 'conta';
+      allow update: if nd().owner == d().owner
+        && ((isAdmin() && adminOk()) || (isMember() && memberOk()) || acceptOk());
+      allow delete: if isOwner();
+
+      // Fotos: cada uma num documento próprio (imagem reduzida).
+      match /fotos/{f} {
+        function tr() { return get(/databases/$(database)/documents/arvores/$(t)).data; }
+        function mem() { return signedIn() && request.auth.uid in tr().uids; }
+        allow read: if mem();
+        allow create: if mem()
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.d is string
+          && request.resource.data.d.size() < 1000000
+          && (treeAdmin(t) || request.resource.data.pid == tr().membros[request.auth.uid]);
+        allow delete: if mem() && (treeAdmin(t) || resource.data.by == request.auth.uid);
+        allow update: if false;
+      }
+    }
+
+    // Convites: o documento tem o e-mail do convidado como nome.
+    match /convites/{e} {
+      function keysOk() { return request.resource.data.keys().hasOnly(['arvore', 'pid', 'de', 'nome']); }
+      allow read: if signedIn() && ((verified() && myEmail() == e) || treeAdmin(resource.data.arvore));
+      allow create: if signedIn() && e == e.lower() && keysOk() && treeAdmin(request.resource.data.arvore);
+      allow update: if signedIn() && keysOk() && treeAdmin(resource.data.arvore) && treeAdmin(request.resource.data.arvore);
+      allow delete: if signedIn() && ((verified() && myEmail() == e) || treeAdmin(resource.data.arvore));
+    }
+  }
+}

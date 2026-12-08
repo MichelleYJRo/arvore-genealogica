@@ -36,7 +36,7 @@ nav.open{width:240px}
 .nb svg{flex:none}.nb .t{opacity:0;transition:opacity .15s}nav.open .nb .t{opacity:1}
 .tog{color:#e7a6f2}
 .sep{height:1px;background:rgba(255,255,255,.14);margin:6px 4px 10px}
-.note{margin-top:auto;padding:14px;border-radius:12px;background:rgba(255,255,255,.08);color:#f3e9f6;font-size:13px;line-height:1.45;display:none}
+.note{margin-top:auto;padding:14px;border-radius:12px;background:rgba(255,255,255,.08);color:#f3e9f6;font-size:13px;line-height:1.45;display:none;overflow-wrap:anywhere}
 nav.open .note{display:block}
 main{flex:1;display:flex;flex-direction:column}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
@@ -52,7 +52,6 @@ h1{margin:0;font-size:22px;line-height:1.1}
 .view.drag{cursor:grabbing}
 .world{position:absolute;left:0;top:0;transform-origin:0 0}
 .ln{position:absolute;background:#c9b4d4;border-radius:2px}
-.ln.dash{background:transparent;border:1px dashed #c9b4d4}
 .node{position:absolute;width:128px;padding:0;border:0;background:transparent;text-align:center;transition:transform .15s}
 .node:hover{transform:scale(1.07)}
 .av{display:flex;width:64px;height:64px;margin:0 auto;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:18px;overflow:hidden;flex:none;border:2px solid #cfc6d4;background:#f1edf3;color:#5d5463}
@@ -63,8 +62,6 @@ h1{margin:0;font-size:22px;line-height:1.1}
 .av.sel{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--deep)}
 .nm{display:block;margin-top:8px;font-size:14px;font-weight:700;line-height:1.2}
 .rl{display:block;font-size:12px;color:var(--mut)}
-.ghost .av{border:2px dashed var(--acc);background:transparent;color:var(--acc);font-size:28px;font-weight:400}
-.ghost .nm{color:#7a3a8a;font-size:13px}
 .legend{position:absolute;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:14px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);font-size:13px;color:#4b4150}
 .legend span{display:flex;align-items:center;gap:6px}
 .dot{width:14px;height:14px;border-radius:50%}
@@ -91,9 +88,8 @@ h1{margin:0;font-size:22px;line-height:1.1}
 .chip.k{background:#f1eaf4;font-weight:600;color:var(--deep)}
 .sec{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
 .lab{margin:0 0 6px;font-size:13px;font-weight:600;color:#4b4150}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border-radius:12px;border:0;background:var(--deep);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:0;background:var(--deep);color:#fff;font-size:15px;font-weight:600;cursor:pointer;text-align:center}
 .btn.o{background:#fff;border:1px solid #d7cadd;color:var(--deep);font-size:14px}
-.btn.d{background:#fbf6fc;border:1px dashed var(--acc);color:#7a3a8a;font-size:14px}
 .btn:disabled{opacity:.5;cursor:default}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .tile{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f1edf3}
@@ -107,25 +103,20 @@ h1{margin:0;font-size:22px;line-height:1.1}
 .pills{display:flex;gap:6px;margin-bottom:12px}
 .pills button{flex:1;height:40px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid #e2d6e7;background:#fff;color:var(--deep)}
 .pills button.on{background:var(--deep);border-color:var(--deep);color:#fff}
-.field{width:100%;height:44px;padding:0 12px;border-radius:10px;border:1px solid #d7cadd;font-size:16px;margin-bottom:10px}
+.field{width:100%;height:44px;padding:0 12px;border-radius:10px;border:1px solid #d7cadd;font-size:16px;margin-bottom:10px;background:#fff;color:var(--ink)}
 textarea.field{height:auto;padding:10px 12px;resize:vertical}
 .small{margin:8px 0 0;font-size:12px;color:var(--mut)}
 p.t{margin:0 0 10px;font-size:14px;color:#4b4150}
-.btn.del{background:#fff;border:1px solid #e3b4b4;color:#9b2c2c;font-size:14px}.btn.dz{background:#9b2c2c}
-.vw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
-.vw select{height:44px;padding:0 10px;border-radius:10px;border:1px solid #ddd2e2;background:#fff;font:inherit;font-size:15px;color:var(--deep);font-weight:600}
+.btn.dz{background:#9b2c2c}
 .badge{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;background:#efe2f3;color:#7a3a8a;font-size:10px;font-weight:700;vertical-align:1px}
-.as{padding:10px 20px;background:#fff7e0;color:#6b4e00;font-size:14px;border-bottom:1px solid #f1e2b0}
 .empty{position:absolute;left:50%;top:24px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:20px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 32px rgba(58,24,74,.12)}
-.empty[hidden]{display:none}.empty h2{margin:0 0 6px;font-size:20px}.empty p{margin:0;font-size:14px;color:#4b4150}
+.empty h2{margin:0 0 6px;font-size:20px}.empty p{margin:0;font-size:14px;color:#4b4150}
 .relg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .relg button{height:44px;border-radius:10px;border:1px solid #e2d6e7;background:#fff;color:var(--deep);font-size:14px;font-weight:600}
 .relg button:disabled{opacity:.45;cursor:not-allowed}
-select.field{background:#fff}
 .status{font-size:12px;font-weight:600;color:var(--mut);padding:4px 10px;border-radius:999px;background:#f4f2f5;white-space:nowrap}
-.status.ok{color:#2f6b3a;background:#e9f4ec}.status.err{color:#9b2c2c;background:#fbeaea}
+.status.ok{color:#2f6b3a;background:#e9f4ec}.status.err{color:#9b2c2c;background:#fbeaea}.status.wait{color:#6b4e00;background:#fff4d6}
 .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(35,22,41,.45)}
-.ov[hidden]{display:none}
 .dlg{width:100%;max-width:520px;max-height:100%;overflow-y:auto;padding:22px;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(35,22,41,.3)}
 .dlg h2{margin:0 0 4px;font-size:21px}
 .dlg label{display:block;font-size:13px;font-weight:600;color:#4b4150;margin:12px 0 4px}
@@ -138,18 +129,36 @@ select.field{background:#fff}
 .stk{display:flex;flex-direction:column;gap:10px}
 dl.kv{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
 dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
-.toast{position:fixed;z-index:30;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
+.toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
 .toast.on{opacity:1}
+/* tela de entrada */
+.gate{position:fixed;inset:0;z-index:50;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--plum) radial-gradient(rgba(231,166,242,.16) 1.2px,transparent 1.2px) 0 0/26px 26px}
+.gcard{width:100%;max-width:400px;padding:28px 24px;border-radius:22px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gcard>img{display:block;width:64px;height:64px;border-radius:16px;margin-bottom:14px}
+.gcard h1{font-size:26px;margin-bottom:6px}
+.gcard .lead{margin:0 0 20px;font-size:15px;color:var(--mut)}
+.gcard p{font-size:15px;margin:0 0 14px}
+.gcard label{display:block;font-size:13px;font-weight:600;color:#4b4150;margin:0 0 4px}
+.gbtn{background:#fff;color:var(--ink);border:1px solid #d7cadd}
+.or{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:13px;color:var(--mut)}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.glinks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:12px}
+.lk{min-height:44px;padding:0 4px;border:0;background:none;color:var(--deep);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gmsg{min-height:20px;margin:12px 0 0!important;font-size:14px!important;color:#9b2c2c}
+.gmsg.ok{color:#2f6b3a}
+.gstk{display:flex;flex-direction:column;gap:10px}
+.spin{width:28px;height:28px;margin:6px auto 14px;border-radius:50%;border:3px solid #eadcf0;border-top-color:var(--acc);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 @media(max-width:700px){
  nav{width:60px;padding:10px 6px}nav.open{width:220px}.nb{padding:0 10px}
  header{padding:12px 14px}h1{font-size:19px}.hide-s{display:none}
  .card{left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;max-height:60%}
  .legend{left:10px;bottom:10px;gap:10px;font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<div class="gate" id="gate"><div class="gcard"><img src="icons/icon-192.png" alt=""><h1>Árvore Genealógica</h1><p class="lead">A árvore da família, com cada parente cuidando do próprio perfil.</p><div id="gBody"><div class="spin" role="status" aria-label="Carregando"></div></div></div></div>
 <div class="app">
   <nav id="nav" aria-label="Menu">
     <button class="nb tog" id="tog" aria-label="Expandir ou recolher menu" aria-expanded="false">
@@ -157,7 +166,7 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
     </button>
     <div class="sep"></div>
     <div id="navItems" style="display:flex;flex-direction:column;gap:4px"></div>
-    <div class="note">Quem cria a árvore é o dono e administrador. Ele pode convidar, adicionar membros, editar dados da família e tornar outras pessoas administradoras.</div>
+    <div class="note" id="acct"></div>
   </nav>
   <main>
     <header>
@@ -166,7 +175,6 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
         <p class="sub" id="sub">Arraste para navegar</p>
       </div>
       <span class="status" id="status" role="status">Carregando…</span>
-      <label class="vw" for="who">Ver como<select id="who"></select></label>
       <div class="seg" id="seg" role="group" aria-label="Modo">
         <button id="mVer" class="on">Visualizar</button><button id="mEd">Editar</button>
       </div>
@@ -176,19 +184,18 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
         <button class="ib" id="ctr" aria-label="Centralizar em mim">Eu<span class="hide-s"> · centralizar</span></button>
       </div>
     </header>
-    <div class="as" id="asb" hidden></div>
     <div class="banner" id="banner" hidden>Modo edição: toque em alguém e depois em "+ Parente" para adicionar pai, mãe, irmãos, filhos ou cônjuge. No mesmo cartão você convida, edita dados ou exclui.</div>
     <div class="view" id="view">
       <div class="world" id="world"></div>
       <div class="empty" id="empty" hidden>
         <h2>Sua árvore começa com você</h2>
-        <p>Complete seu perfil e depois adicione seus pais, irmãos, filhos ou cônjuge. Já tem a árvore no artefato? Use Backup no menu para trazê-la.</p>
+        <p>Complete seu perfil e depois adicione seus pais, irmãos, filhos ou cônjuge. Cada parente sem conta fica sob seu controle até aceitar um convite.</p>
         <div class="acts" style="margin-top:14px"><button class="btn o" id="eProf">Completar meu perfil</button><button class="btn" id="eAdd">Adicionar parente</button></div>
       </div>
       <div class="legend">
         <span><i class="dot" style="background:#4a2160"></i>Tem conta</span>
         <span><i class="dot" style="border:2px dashed #a23bb5"></i>Convite pendente</span>
-        <span><i class="dot" style="background:#f1edf3;border:2px solid #cfc6d4"></i>Perfil estático</span>
+        <span><i class="dot" style="background:#f1edf3;border:2px solid #cfc6d4"></i>Sem conta</span>
       </div>
       <aside class="card" id="card" hidden></aside>
     </div>
@@ -225,7 +232,7 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
     <div class="fsec"><p class="lab">Álbum de fotos</p><div class="grid" id="fAlb"></div></div>
     <div class="fsec" id="fPriv">
       <p class="lab" style="font-size:14px;color:var(--ink)">Privacidade</p>
-      <p class="small" style="margin:0 0 8px">Quem vê meus dados, fotos e redes sociais</p>
+      <p class="small" style="margin:0 0 8px">Quem vê meus dados, álbum e redes sociais</p>
       <div class="pills" id="fPills" role="radiogroup" aria-label="Quem vê meu perfil"></div>
       <p class="small" id="fLvTxt" style="margin-top:-4px"></p>
       <p class="small">1º grau: pais e filhos · 2º: avós, irmãos e netos · 3º: tios, sobrinhos, bisavós</p>
@@ -236,16 +243,17 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
 <div class="ov" id="bov" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="bT" style="max-width:460px">
     <h2 id="bT">Backup</h2>
-    <p class="t" style="margin-top:8px">A árvore e as fotos ficam guardadas só neste aparelho. Salve um backup de vez em quando, para não perder nada se trocar de celular.</p>
+    <p class="t" style="margin-top:8px">A árvore fica guardada na nuvem. Se quiser uma cópia sua, com fotos, salve um backup.</p>
     <button type="button" class="btn" id="bExp">Salvar backup</button>
-    <div class="fsec stk">
+    <div class="fsec stk" id="bImp">
       <p class="lab" style="margin:0">Importar</p>
-      <p class="small" style="margin:0">Escolha um arquivo de backup ou cole o texto copiado no artefato pelo botão "Exportar para o app". A árvore deste aparelho será substituída.</p>
+      <p class="small" style="margin:0">Escolha um arquivo de backup ou cole o texto copiado no artefato pelo botão "Exportar para o app". A árvore atual será substituída.</p>
       <button type="button" class="btn o" id="bFile">Escolher arquivo</button>
       <textarea class="field" id="bTxt" rows="4" style="margin:0" aria-label="Texto do backup" placeholder="…ou cole o texto aqui"></textarea>
       <button type="button" class="btn o" id="bPaste">Importar texto colado</button>
-      <p class="small" id="bMsg" role="status" style="margin:0"></p>
     </div>
+    <p class="small" id="bNoImp" hidden>Só o dono pode importar, e só enquanto ninguém mais entrou na árvore, para não apagar os perfis de quem já aceitou convite.</p>
+    <p class="small" id="bMsg" role="status"></p>
     <div class="acts"><button type="button" class="btn o" id="bNo">Fechar</button></div>
   </div>
 </div>
@@ -257,58 +265,81 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script>
-{
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, query, where, getDocs, getDoc, onSnapshot, setDoc, updateDoc, deleteDoc, deleteField, arrayUnion } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+const fbApp = initializeApp({
+  apiKey: 'AIzaSyD8ZTbJnY5fbgCAV05h-oSv8cO7m_VqS3E',
+  authDomain: 'arvore-509ed.firebaseapp.com',
+  projectId: 'arvore-509ed',
+  storageBucket: 'arvore-509ed.firebasestorage.app',
+  messagingSenderId: '196784047977',
+  appId: '1:196784047977:web:9aada087c3f755c3865ff8'
+});
+const auth = getAuth(fbApp);
+auth.languageCode = 'pt-BR';
+let db;
+try { db = initializeFirestore(fbApp, {localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()})}); }
+catch (_) { db = initializeFirestore(fbApp, {}); }
+
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const fresh = () => ({v: 2, people: {eu: {name: '', g: 'n', st: 'conta'}}, fams: {}, photos: {}, album: {}});
-let D = fresh();
+const clone = (o) => JSON.parse(JSON.stringify(o ?? null));
+const stable = (o) => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => (a[x] = v[x], a), {}) : v);
+let D = fresh(), BASE = fresh(), TREE = null, TREE_REF = null, TDATA = null, UID = null, ME = 'eu', unsubTree = null, lastS = '', firstSnap = true;
 const U = {open: false, nav: 'arvore', sel: null, mode: 'ver', V: 'eu', x: 0, y: 0, z: .9};
-const icons = {perfil:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5',arvore:'M12 3v6M6 9h12M6 9v5M18 9v5M12 9v12M3 17h6M15 17h6',convites:'M3 6h18v12H3zM3 6l9 7 9-7',privacidade:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',backup:'M12 3v12M7 10l5 5 5-5M4 20h16'};
-const NAV = [['perfil','Meu perfil'],['arvore','Árvore'],['convites','Convites'],['privacidade','Privacidade'],['backup','Backup']];
+const icons = {perfil:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5',arvore:'M12 3v6M6 9h12M6 9v5M18 9v5M12 9v12M3 17h6M15 17h6',convites:'M3 6h18v12H3zM3 6l9 7 9-7',privacidade:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',backup:'M12 3v12M7 10l5 5 5-5M4 20h16',sair:'M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11'};
+const NAV = [['perfil','Meu perfil'],['arvore','Árvore'],['convites','Convites'],['privacidade','Privacidade'],['backup','Backup'],['sair','Sair']];
 const LV = {1: 'Até 1º grau', 2: 'Até 2º grau', 3: 'Até 3º grau', pub: 'Público'};
 const KIN = {'1,0':['Pai','Mãe'],'2,0':['Avô','Avó'],'3,0':['Bisavô','Bisavó'],'4,0':['Trisavô','Trisavó'],'0,1':['Filho','Filha'],'0,2':['Neto','Neta'],'0,3':['Bisneto','Bisneta'],'1,1':['Irmão','Irmã'],'2,1':['Tio','Tia'],'1,2':['Sobrinho','Sobrinha'],'2,2':['Primo','Prima'],'3,1':['Tio-avô','Tia-avó'],'1,3':['Sobrinho-neto','Sobrinha-neta'],'3,2':['Primo de 2º grau','Prima de 2º grau'],'2,3':['Primo de 2º grau','Prima de 2º grau']};
 
-/* ---------- fotos no aparelho (IndexedDB) ---------- */
-let IDBP = null;
-const idbOpen = () => IDBP ||= new Promise((ok, no) => { const r = indexedDB.open('arvore-fotos', 1); r.onupgradeneeded = () => r.result.createObjectStore('fotos'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
-async function idb(mode, fn){ const db = await idbOpen(); return new Promise((ok, no) => { const tx = db.transaction('fotos', mode), req = fn(tx.objectStore('fotos')); tx.oncomplete = () => ok(req && req.result); tx.onerror = tx.onabort = () => no(tx.error); }); }
-const URLS = new Map();
+/* ---------- fotos (documentos na nuvem, imagem reduzida) ---------- */
+const URLS = new Map(), LOADING = new Set();
 const has = (v) => !!v && URLS.has(v);
 const src = (v) => URLS.get(v) || '';
-const refs = () => [...new Set(Object.values(D.photos).concat(...Object.values(D.album)))];
-async function loadPhotos(){
-  let keys = [];
-  try { keys = await idb('readonly', s => s.getAllKeys()); } catch (_) { return; }
-  const want = new Set(refs());
-  for (const k of keys) {
-    if (!want.has(k)) { if (!URLS.has(k)) idb('readwrite', s => s.delete(k)).catch(() => {}); continue; }
-    if (URLS.has(k)) continue;
-    try { const b = await idb('readonly', s => s.get(k)); if (b) URLS.set(k, URL.createObjectURL(b)); } catch (_) {}
+const refsOf = (d) => [...new Set(Object.values(d.photos || {}).concat(...Object.values(d.album || {})))].filter(Boolean);
+const refs = () => refsOf(D);
+let rT = 0;
+const renderSoon = () => { if (!rT) rT = setTimeout(() => { rT = 0; renderTree(); renderCard(); if (!$('ov').hidden) renderFormMedia(); }, 60); };
+function loadPhotos(){
+  if (!TREE_REF) return;
+  for (const v of refs()) if (!URLS.has(v) && !LOADING.has(v)) {
+    LOADING.add(v);
+    getDoc(doc(TREE_REF, 'fotos', v)).then(s => { if (s.exists()) { URLS.set(v, s.data().d); renderSoon(); } }).catch(() => {}).finally(() => LOADING.delete(v));
   }
 }
-async function shrink(file, max = 1600){
-  try {
-    const bmp = await createImageBitmap(file);
-    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
-    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); if (bmp.close) bmp.close();
-    return await new Promise(ok => c.toBlob(b => ok(b || file), 'image/jpeg', .85));
-  } catch (_) { return file; }
+async function toJpeg(blob, max = 1024){
+  const bmp = await createImageBitmap(blob);
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); if (bmp.close) bmp.close();
+  let q = .8, url = c.toDataURL('image/jpeg', q);
+  while (url.length > 900000 && q > .3) { q -= .15; url = c.toDataURL('image/jpeg', q); }
+  return url;
 }
-async function store(file){
-  const blob = await shrink(file), id = 'f' + newId();
-  try { await idb('readwrite', s => s.put(blob, id)); } catch (_) { toast('Não foi possível guardar a foto neste aparelho.'); }
-  URLS.set(id, URL.createObjectURL(blob));
-  return id;
+function putPhoto(dataUrl, pid){
+  const ref = doc(collection(TREE_REF, 'fotos'));
+  const p = setDoc(ref, {d: dataUrl, pid: pid || 'novo', by: UID});
+  URLS.set(ref.id, dataUrl);
+  return {id: ref.id, p};
 }
-function dropPhoto(v){ idb('readwrite', s => s.delete(v)).catch(() => {}); if (URLS.has(v)) { URL.revokeObjectURL(URLS.get(v)); URLS.delete(v); } }
+async function store(file, pid){
+  let d;
+  try { d = await toJpeg(file); } catch (_) { toast('Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG.'); return null; }
+  const r = putPhoto(d, pid);
+  r.p.catch(() => toast('Não foi possível enviar a foto.'));
+  return r.id;
+}
+function dropPhoto(v){ if (TREE_REF) deleteDoc(doc(TREE_REF, 'fotos', v)).catch(() => {}); URLS.delete(v); }
 
 /* ---------- modelo ---------- */
 const P = (id) => D.people[id];
 const ids = () => Object.keys(D.people);
-const nameOf = (id) => (P(id) && P(id).name) || (id === 'eu' ? 'Você' : 'Sem nome');
+const nameOf = (id) => (P(id) && P(id).name) || (id === ME ? 'Você' : 'Sem nome');
 const first = (id) => nameOf(id).split(' ')[0];
 const initials = (id) => { const w = nameOf(id).trim().split(/\s+/).filter(Boolean); return w.length ? (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase() : '?'; };
 const fmtDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d.split('-').reverse().join('/') : '';
@@ -317,8 +348,9 @@ const famsAsParent = (id) => Object.entries(D.fams).filter(([, f]) => f.parents.
 const childFam = (id) => famsAsChild(id)[0];
 const spouses = (id) => [...new Set(famsAsParent(id).flatMap(([, f]) => f.parents).filter(x => x !== id))];
 const isAdmin = (id) => id === 'eu' || (!!(P(id) && P(id).adm) && P(id).st === 'conta');
+const isOwner = () => !!TDATA && TDATA.owner === UID;
 const level = (id) => { const v = P(id) && P(id).vis; return v && (v.nivel in LV) ? v.nivel : (v && v.redes in LV ? v.redes : 2); };
-const levelTxt = (n) => n === 'pub' ? 'Visível para qualquer pessoa da árvore e fora dela' : `Visível para parentes até o ${n}º grau`;
+const levelTxt = (n) => n === 'pub' ? 'Visível para qualquer pessoa da árvore' : `Visível para parentes até o ${n}º grau`;
 
 /* parentesco de sangue: subir (pais) e depois descer (filhos) */
 function kin(from){
@@ -348,6 +380,12 @@ function relTo(viewer, id){
   if (spouses(id).includes(viewer)) return {label: 'Cônjuge', deg: null};
   const sp = spouses(id).find(s => kin(viewer)[s]);
   return {label: sp ? `Cônjuge de ${first(sp)}` : 'Parente por afinidade', deg: null};
+}
+/* privacidade: quem tem conta escolhe até que grau os dados aparecem */
+function canSee(id){
+  const f = P(id); if (!f || id === U.V || f.st !== 'conta') return true;
+  const lv = level(id); if (lv === 'pub') return true;
+  const r = relTo(U.V, id); return r.deg != null && r.deg <= lv;
 }
 
 /* ---------- layout em gerações ---------- */
@@ -466,9 +504,11 @@ function renderNav(){
   $('tog').setAttribute('aria-expanded', U.open);
   $('chev').setAttribute('d', U.open ? 'M10 3L3 10l7 7M18 3l-7 7 7 7M26 3l-7 7 7 7' : 'M2 3l7 7-7 7M10 3l7 7-7 7M18 3l7 7-7 7');
   $('navItems').innerHTML = NAV.map(([k, l]) => `<button class="nb${U.nav === k ? ' on' : ''}" data-nav="${k}" aria-label="${l}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg><span class="t">${l}</span></button>`).join('');
+  const u = auth.currentUser;
+  $('acct').innerHTML = u ? `Conta: <b>${esc(u.email || u.displayName || '')}</b><br>${isOwner() ? 'Você criou esta árvore e a administra.' : isAdmin(U.V) ? 'Você administra esta árvore.' : 'Você edita o seu próprio perfil.'}` : '';
 }
 function renderTree(){
-  if (!P(U.V) || stOf(U.V) !== 'conta') U.V = 'eu';
+  if (!P(U.V)) U.V = 'eu';
   if (U.sel && !P(U.sel)) U.sel = null;
   const adm = isAdmin(U.V);
   if (!adm) U.mode = 'ver';
@@ -478,19 +518,14 @@ function renderTree(){
     all.map(id => { const r = relTo(U.V, id).label; return `<button class="node" data-pick="${id}" aria-label="${esc(nameOf(id))}, ${esc(r)}${isAdmin(id) ? ', administrador' : ''}" style="left:${POS[id].cx - 64}px;top:${POS[id].cy - 32}px">${avatar(id, U.sel === id)}<span class="nm">${esc(first(id))}${isAdmin(id) ? '<span class="badge">ADM</span>' : ''}</span><span class="rl">${esc(id === 'eu' && U.V !== 'eu' ? 'Dono da árvore' : r)}</span></button>`; }).join('');
   const contas = all.filter(id => stOf(id) === 'conta');
   $('sub').textContent = all.length === 1 ? 'Só você por enquanto · adicione seus parentes' : `${all.length} pessoas · ${contas.length} com conta própria · arraste para navegar`;
-  $('empty').hidden = all.length > 1 || !!U.sel;
+  $('empty').hidden = all.length > 1 || !!U.sel || !adm;
   $('seg').hidden = !adm;
   $('banner').hidden = U.mode !== 'editar';
-  $('asb').hidden = U.V === 'eu';
-  if (U.V !== 'eu') $('asb').textContent = `Você está vendo a árvore como ${first(U.V)} (${adm ? 'administrador(a)' : 'membro sem permissão de administrador'}). Os parentescos aparecem em relação a ${first(U.V)}.`;
-  $('who').parentElement.hidden = contas.length < 2;
-  $('who').innerHTML = contas.map(id => `<option value="${id}"${id === U.V ? ' selected' : ''}>${esc(first(id))}${id === 'eu' ? ' (dono)' : isAdmin(id) ? ' (adm)' : ''}</option>`).join('');
   $('mVer').classList.toggle('on', U.mode === 'ver');
   $('mEd').classList.toggle('on', U.mode === 'editar');
   applyTf();
 }
 function applyTf(){ $('world').style.transform = `translate(${U.x}px,${U.y}px) scale(${U.z})`; placeCard(); }
-const stL = {conta: 'Membro com conta', convite: 'Convite pendente · sem conta vinculada', estatico: 'Sem conta · dados controlados pelo administrador'};
 
 let hoverId = null, hideT, cardMode = null;
 function renderCard(){
@@ -498,33 +533,35 @@ function renderCard(){
   if (!f || !POS[id]) { c.hidden = true; return; }
   const pinned = U.sel === id, own = id === U.V, adm = isAdmin(U.V), owner = id === 'eu', fAdm = isAdmin(id), editing = U.mode === 'editar';
   const canEdit = own || (adm && f.st !== 'conta'), canDel = adm && editing && f.st !== 'conta' && !owner;
-  const imgs = (D.album[id] || []).filter(has), nm = esc(first(id)), rel = relTo(U.V, id), links = f.links || {};
+  const see = canSee(id);
+  const imgs = see ? (D.album[id] || []).filter(has) : [], nm = esc(first(id)), rel = relTo(U.V, id), links = see ? (f.links || {}) : {};
   const role = owner ? 'Dono · administrador' : f.st === 'conta' ? (fAdm ? 'Administrador(a)' : 'Membro com conta') : f.st === 'convite' ? 'Convite pendente' : 'Sem conta';
   let h = `<div class="ph">${avatar(id, false)}<div style="flex:1"><h2>${esc(nameOf(id))}</h2><p class="sub">${esc(rel.label)}${rel.deg ? ' · ' + rel.deg + 'º grau' : rel.deg === null ? ' · afinidade' : ''}</p></div>${pinned ? '<button class="x" data-act="close" aria-label="Fechar">×</button>' : ''}</div>
-  <div class="chips"><span class="chip k">${role}</span>${fmtDate(f.born) ? `<span class="chip">${fmtDate(f.born)}</span>` : ''}${f.city ? `<span class="chip">${esc(f.city)}</span>` : ''}</div>`;
+  <div class="chips"><span class="chip k">${role}</span>${see && fmtDate(f.born) ? `<span class="chip">${fmtDate(f.born)}</span>` : ''}${see && f.city ? `<span class="chip">${esc(f.city)}</span>` : ''}</div>`;
   const LN = [['ig', 'Instagram'], ['fb', 'Facebook'], ['li', 'LinkedIn'], ['out', 'Site']].filter(([k]) => /^https:\/\//.test(links[k] || ''));
   const lt = (k) => { let t = unlink(k, links[k]).replace(/^www\./, ''); try { t = decodeURIComponent(t); } catch (_) {} return t.length > 32 ? t.slice(0, 31) + '…' : t; };
   if (LN.length) h += `<div class="links">${LN.map(([k, l]) => `<a href="${esc(links[k])}" target="_blank" rel="noopener" aria-label="${l}: ${esc(lt(k))}" title="${l}">${esc(lt(k))}</a>`).join('')}</div>`;
-  const EX = (f.extra || []).filter(x => x.k && x.v);
+  const EX = see ? (f.extra || []).filter(x => x.k && x.v) : [];
   if (EX.length) h += `<dl class="kv">${EX.slice(0, pinned ? 8 : 3).map(x => `<dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd>`).join('')}</dl>`;
   if (imgs.length) h += `<div class="strip">${imgs.slice(0, 4).map((v, i) => `<img src="${esc(src(v))}" alt="Foto ${i + 1} de ${nm}">`).join('')}${imgs.length > 4 ? `<span>+${imgs.length - 4}</span>` : ''}</div>`;
+  if (!see) h += `<p class="hint">${nm} mostra os dados só para ${level(id) === 1 ? 'pais e filhos' : `parentes até o ${level(id)}º grau`}.</p>`;
   if (!pinned) h += `<p class="hint">Clique para ver as opções.</p>`;
   else {
     const b = [];
     if (canEdit) b.push(`<button class="pri" data-act="form">${own && !f.name ? 'Completar meu perfil' : 'Editar perfil'}</button>`);
     if (adm && editing) b.push(`<button data-act="addmode" aria-expanded="${cardMode === 'add'}">+ Parente</button>`);
     if (f.st === 'estatico' && adm) b.push(`<button data-act="invmode" aria-expanded="${cardMode === 'inv'}">Convidar</button>`);
-    if (f.st === 'convite' && adm) b.push(`<button data-act="accept">Simular aceite</button>`, `<button data-act="uninvite">Cancelar convite</button>`);
-    if (f.st === 'conta' && !owner && adm) b.push(!fAdm ? `<button data-act="mkadm">Tornar administrador</button>` : U.V === 'eu' ? `<button data-act="rmadm">Remover administrador</button>` : '');
+    if (f.st === 'convite' && adm) b.push(`<button data-act="share">Enviar link do app</button>`, `<button data-act="uninvite">Cancelar convite</button>`);
+    if (f.st === 'conta' && !owner && adm) b.push(!fAdm ? `<button data-act="mkadm">Tornar administrador</button>` : isOwner() ? `<button data-act="rmadm">Remover administrador</button>` : '');
     if (canDel) b.push(`<button class="del" data-act="delete">Excluir</button>`);
     if (b.join('')) h += `<div class="acts2">${b.join('')}</div>`;
     if (cardMode === 'add' && adm && editing) {
       const cf = childFam(id), full = cf && cf[1].parents.length >= 2;
       h += `<div class="sec" style="margin-top:12px"><p class="lab">Adicionar parente de ${nm}</p><div class="relg">${[['pai','Pai'],['mae','Mãe'],['irmao','Irmão'],['irma','Irmã'],['filho','Filho'],['filha','Filha'],['conj','Cônjuge']].map(([k, l]) => `<button data-addrel="${k}"${(k === 'pai' || k === 'mae') && full ? ' disabled' : ''}>+ ${l}</button>`).join('')}</div>${full ? '<p class="small">Pai e mãe já cadastrados.</p>' : ''}</div>`;
     }
-    if (cardMode === 'inv' && f.st === 'estatico' && adm) h += `<div class="sec" style="margin-top:12px"><label for="em" class="lab" style="display:block">E-mail ou telefone de ${nm}</label><input id="em" class="field" type="text" placeholder="nome@email.com" autocomplete="off"><button class="btn" data-act="invite">Enviar convite</button></div>`;
-    if (f.st === 'convite') h += `<p class="hint">Convite enviado${f.inv ? ' para ' + esc(f.inv) : ''}. Ao aceitar, ${nm} passa a gerir o próprio perfil e não poderá mais ser excluído(a).</p>`;
-    if (f.st === 'conta' && !owner && adm) h += `<p class="hint">${nm} já aceitou o convite e controla o próprio perfil, por isso não pode ser excluído(a).${fAdm && U.V !== 'eu' ? ' Só o dono remove administradores.' : ''}</p>`;
+    if (cardMode === 'inv' && f.st === 'estatico' && adm) h += `<div class="sec" style="margin-top:12px"><label for="em" class="lab" style="display:block">E-mail de ${nm}</label><input id="em" class="field" type="email" inputmode="email" placeholder="nome@email.com" autocomplete="off"><p class="small" style="margin:0 0 10px">${nm} vai entrar no app com esse e-mail (conta Google ou e-mail e senha).</p><button class="btn" data-act="invite">Registrar convite</button></div>`;
+    if (f.st === 'convite') h += `<p class="hint">Convite para ${esc(f.inv || '')}. Mande o link do app para ${nm} e peça para entrar com esse e-mail. Ao aceitar, ${nm} passa a cuidar do próprio perfil.</p>`;
+    if (f.st === 'conta' && !owner && adm && !own) h += `<p class="hint">${nm} tem conta e cuida do próprio perfil, por isso não pode ser excluído(a).${fAdm && !isOwner() ? ' Só o dono remove administradores.' : ''}</p>`;
     if (!canEdit && f.st === 'conta' && !own) h += `<p class="hint">Só ${nm} pode editar o próprio perfil.</p>`;
     if (adm && !editing && !owner && f.st !== 'conta') h += `<p class="hint">Use o modo Editar para adicionar parentes ou excluir.</p>`;
   }
@@ -545,7 +582,7 @@ function placeCard(){
 }
 function render(){ renderNav(); renderTree(); renderCard(); sync(); }
 let tt;
-function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200); }
 function center(on){
   const v = $('view'), me = POS[on || U.V] || {cx: 375, cy: 300};
   U.x = v.clientWidth / 2 - me.cx * U.z - (v.clientWidth > 700 && U.sel ? 170 : 0);
@@ -557,12 +594,19 @@ function zoom(k, px, py){
   const z = Math.min(1.8, Math.max(.35, U.z * k)), r = z / U.z;
   U.x = px - (px - U.x) * r; U.y = py - (py - U.y) * r; U.z = z; applyTf();
 }
+const appUrl = () => location.origin + location.pathname;
+async function shareApp(nome, email){
+  const text = `${first(U.V)} convidou você para a nossa árvore genealógica. Abra o link e entre com o e-mail ${email}.`;
+  try { if (navigator.share) { await navigator.share({title: 'Árvore Genealógica', text, url: appUrl()}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + appUrl()); toast('Mensagem com o link copiada. Cole no WhatsApp ou e-mail.'); } catch (_) { toast('Link do app: ' + appUrl()); }
+}
 
 /* ---------- interações ---------- */
 $('tog').onclick = () => { U.open = !U.open; renderNav(); };
 $('navItems').onclick = (e) => {
   const b = e.target.closest('[data-nav]'); if (!b) return;
   if (b.dataset.nav === 'backup') { U.open = false; renderNav(); openBackup(); return; }
+  if (b.dataset.nav === 'sair') { askConfirm('Sair da conta?', 'A árvore continua salva na nuvem. Para voltar, é só entrar de novo.', 'Sair', () => signOut(auth)); return; }
   U.nav = b.dataset.nav;
   if (U.nav === 'perfil' || U.nav === 'privacidade') { U.sel = U.V; cardMode = null; render(); openForm(U.V); if (U.nav === 'privacidade') setTimeout(() => $('fPriv').scrollIntoView({block: 'start'}), 0); return; }
   if (U.nav === 'convites') { const pend = ids().find(id => P(id).st === 'convite'); if (pend) U.sel = pend; else toast('Nenhum convite pendente.'); }
@@ -572,9 +616,8 @@ $('mVer').onclick = () => { U.mode = 'ver'; render(); };
 $('mEd').onclick = () => { U.mode = 'editar'; render(); };
 $('zi').onclick = () => zoom(1.2); $('zo').onclick = () => zoom(1 / 1.2);
 $('ctr').onclick = () => { U.sel = U.V; render(); center(); };
-$('who').onchange = e => { U.V = e.target.value; U.sel = U.V; U.mode = 'ver'; render(); center(); toast(`Visualizando como ${first(U.V)}.`); };
-$('eProf').onclick = () => { U.sel = 'eu'; render(); openForm('eu'); };
-$('eAdd').onclick = () => { U.mode = 'editar'; U.sel = 'eu'; render(); center(); };
+$('eProf').onclick = () => { U.sel = U.V; render(); openForm(U.V); };
+$('eAdd').onclick = () => { U.mode = 'editar'; U.sel = U.V; render(); center(); };
 
 const view = $('view'); const pts = new Map(); let drag = null, moved = false, pinch = null;
 view.addEventListener('pointerdown', e => {
@@ -615,7 +658,7 @@ $('card').addEventListener('pointerenter', () => clearTimeout(hideT));
 $('card').addEventListener('pointerleave', () => { if (!U.sel) hideT = setTimeout(() => { hoverId = null; renderCard(); }, 160); });
 $('card').addEventListener('keydown', e => { if (e.key === 'Escape') { U.sel = null; cardMode = null; render(); } });
 
-$('card').addEventListener('click', e => {
+$('card').addEventListener('click', async e => {
   e.stopPropagation(); /* o cartão se redesenha; sem isso o toque chega à árvore como "toque fora" e fecha o cartão */
   const id = U.sel, f = P(id); if (!f) return;
   const ar = e.target.closest('[data-addrel]'); if (ar && !ar.disabled) { openForm(null, {rel: ar.dataset.addrel, anchor: id}); return; }
@@ -626,14 +669,26 @@ $('card').addEventListener('click', e => {
   else if (a === 'addmode') { cardMode = cardMode === 'add' ? null : 'add'; renderCard(); }
   else if (a === 'invmode') { cardMode = cardMode === 'inv' ? null : 'inv'; renderCard(); $('em')?.focus(); }
   else if (a === 'mkadm' && adm) { f.adm = true; render(); save(); toast(`${first(id)} agora é administrador(a).`); }
-  else if (a === 'rmadm' && U.V === 'eu') { delete f.adm; render(); save(); toast(`${first(id)} não é mais administrador(a).`); }
+  else if (a === 'rmadm' && isOwner()) { delete f.adm; render(); save(); toast(`${first(id)} não é mais administrador(a).`); }
   else if (a === 'invite' && adm) {
-    const v = $('em').value.trim();
-    if (!v) { $('em').focus(); toast('Informe um e-mail ou telefone.'); return; }
-    f.st = 'convite'; f.inv = v.slice(0, 120); cardMode = null; render(); save(); toast(`Convite para ${first(id)} registrado (envio simulado).`);
+    const em = $('em').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { $('em').focus(); toast('Informe um e-mail válido.'); return; }
+    if (!navigator.onLine) { toast('Para convidar é preciso estar com internet.'); return; }
+    const btn = e.target.closest('button'); btn.disabled = true;
+    try {
+      await setDoc(doc(db, 'convites', em), {arvore: TREE, pid: id, de: nameOf(U.V), nome: nameOf(id)});
+      f.st = 'convite'; f.inv = em; cardMode = null; render(); save();
+      toast(`Convite registrado. Agora mande o link do app para ${first(id)}.`);
+    } catch (err) {
+      btn.disabled = false;
+      toast(err && err.code === 'permission-denied' ? 'Esse e-mail já tem um convite pendente em outra árvore.' : 'Não foi possível registrar o convite.');
+    }
   }
-  else if (a === 'uninvite' && adm) { f.st = 'estatico'; delete f.inv; render(); save(); toast('Convite cancelado.'); }
-  else if (a === 'accept' && adm) { f.st = 'conta'; delete f.inv; render(); save(); toast(`${first(id)} aceitou e agora gerencia o próprio perfil.`); }
+  else if (a === 'share') shareApp(nameOf(id), f.inv || '');
+  else if (a === 'uninvite' && adm) {
+    if (f.inv) deleteDoc(doc(db, 'convites', f.inv)).catch(() => {});
+    f.st = 'estatico'; delete f.inv; render(); save(); toast('Convite cancelado.');
+  }
   else if (a === 'delete') askDelete(id);
 });
 
@@ -673,9 +728,10 @@ function askDelete(id){
   if (!f || f.st === 'conta' || id === 'eu' || !isAdmin(U.V)) return;
   const orphan = connectedWithout(id);
   if (orphan.length) { toast(`Antes, exclua quem está ligado à árvore só por meio de ${first(id)}: ${orphan.map(first).join(', ')}.`); return; }
-  askConfirm(`Excluir ${first(id)} da árvore?`, `Os dados, as fotos${f.st === 'convite' ? ' e o convite pendente' : ''} de ${nameOf(id)} serão apagados. Isso não pode ser desfeito.`, 'Excluir', () => {
+  askConfirm(`Excluir ${first(id)} da árvore?`, `Os dados, as fotos${f.st === 'convite' ? ' e o convite pendente' : ''} de ${nameOf(id)} serão apagados para toda a família. Isso não pode ser desfeito.`, 'Excluir', () => {
     if (!P(id) || P(id).st === 'conta') return;
     const nm = first(id);
+    if (P(id).inv) deleteDoc(doc(db, 'convites', P(id).inv)).catch(() => {});
     [D.photos[id]].concat(D.album[id] || []).filter(Boolean).forEach(dropPhoto);
     delete D.people[id]; delete D.photos[id]; delete D.album[id];
     for (const [fid, f] of Object.entries(D.fams)) {
@@ -690,31 +746,32 @@ function askDelete(id){
 let formPhoto, formAlbum = [], formLevel = 2;
 const avHtml = (ph, ini, cls) => `<span class="av ${cls}">${has(ph) ? `<img src="${esc(src(ph))}" alt="">` : esc(ini)}</span>`;
 function renderFormMedia(){
-  const id = formId, cls = id ? (id === U.V ? 'eu' : stOf(id)) : 'estatico';
+  const id = formId, cls = id ? (id === U.V ? 'eu' : (P(id) ? stOf(id) : 'estatico')) : 'estatico';
   const ph = formPhoto !== undefined ? formPhoto : id && D.photos[id];
-  $('fAvIn').innerHTML = avHtml(ph, id ? initials(id) : '+', cls);
+  $('fAvIn').innerHTML = avHtml(ph, id && P(id) ? initials(id) : '+', cls);
   $('fAv').setAttribute('aria-label', has(ph) ? 'Trocar foto de perfil' : 'Adicionar foto de perfil');
-  $('fAlb').innerHTML = formAlbum.map((v, i) => `<div class="tile"><img src="${esc(src(v))}" alt="Foto ${i + 1}"><button type="button" data-fdel="${i}" aria-label="Remover foto ${i + 1}">×</button></div>`).join('') + `<button type="button" class="add" id="fAlbAdd"><b>+</b>Adicionar</button>`;
+  $('fAlb').innerHTML = formAlbum.filter(has).map(v => `<div class="tile"><img src="${esc(src(v))}" alt=""><button type="button" data-fdel="${esc(v)}" aria-label="Remover foto">×</button></div>`).join('') + `<button type="button" class="add" id="fAlbAdd"><b>+</b>Adicionar</button>`;
   $('fPills').innerHTML = [1, 2, 3, 'pub'].map(v => `<button type="button" role="radio" aria-checked="${formLevel === v}" class="${formLevel === v ? 'on' : ''}" data-lv="${v}">${v === 'pub' ? 'Público' : 'Até ' + v + 'º'}</button>`).join('');
   $('fLvTxt').textContent = levelTxt(formLevel) + '.';
 }
 $('fAv').onclick = () => $('fPerfil').click();
 $('fAlb').onclick = e => {
   if (e.target.closest('#fAlbAdd')) { $('fAlbum').click(); return; }
-  const d = e.target.closest('[data-fdel]'); if (d) { formAlbum.splice(+d.dataset.fdel, 1); renderFormMedia(); }
+  const d = e.target.closest('[data-fdel]'); if (d) { formAlbum = formAlbum.filter(v => v !== d.dataset.fdel); renderFormMedia(); }
 };
 $('fPills').onclick = e => { const b = e.target.closest('[data-lv]'); if (b) { formLevel = b.dataset.lv === 'pub' ? 'pub' : +b.dataset.lv; renderFormMedia(); } };
 $('fPerfil').onchange = async e => {
   const fl = e.target.files[0]; e.target.value = '';
   if (!fl || $('ov').hidden) return;
   toast('Preparando foto…');
-  formPhoto = await store(fl); renderFormMedia(); toast('Foto pronta. Toque em Salvar para confirmar.');
+  const id = await store(fl, formId); if (!id) return;
+  formPhoto = id; renderFormMedia(); toast('Foto pronta. Toque em Salvar para confirmar.');
 };
 $('fAlbum').onchange = async e => {
   const files = [...e.target.files]; e.target.value = '';
   if (!files.length || $('ov').hidden) return;
   toast(files.length > 1 ? `Preparando ${files.length} fotos…` : 'Preparando foto…');
-  for (const fl of files) formAlbum.push(await store(fl));
+  for (const fl of files) { const id = await store(fl, formId); if (id) formAlbum.push(id); }
   renderFormMedia(); toast('Fotos prontas. Toque em Salvar para confirmar.');
 };
 
@@ -733,12 +790,12 @@ function openForm(id, nw){
   formId = id; formNew = nw || null; lastFocus = document.activeElement;
   const L = f.links || {};
   $('dlgT').textContent = nw ? `Adicionar ${REL[nw.rel][0].toLowerCase()} de ${first(nw.anchor)}` : id === U.V ? 'Meu perfil' : 'Perfil de ' + first(id);
-  $('dlgS').textContent = nw ? 'Você controla os dados desta pessoa até ela aceitar um convite.' : id === U.V ? 'Preencha o que quiser compartilhar com a família.' : 'Você pode preencher este perfil até a pessoa aceitar o convite.';
-  $('fNome').value = f.name || ''; $('fNasc').value = f.born || ''; $('fLocal').value = f.city || '';
+  $('dlgS').textContent = nw ? 'Você cuida dos dados desta pessoa até ela aceitar um convite.' : id === U.V ? 'Preencha o que quiser compartilhar com a família.' : 'Você pode preencher este perfil até a pessoa aceitar o convite.';
+  $('fNome').value = f.name || (id === U.V && auth.currentUser && auth.currentUser.displayName) || ''; $('fNasc').value = f.born || ''; $('fLocal').value = f.city || '';
   $('fGen').value = nw ? REL[nw.rel][1] : (f.g || 'n');
   $('fIg').value = unlink('ig', L.ig); $('fFb').value = unlink('fb', L.fb); $('fLi').value = unlink('li', L.li); $('fOut').value = unlink('out', L.out);
   $('xrows').innerHTML = (f.extra && f.extra.length ? f.extra : [{k: '', v: ''}]).map(x => xrow(x.k, x.v)).join('');
-  formPhoto = undefined; formAlbum = id ? (D.album[id] || []).filter(has) : []; formLevel = level(id || U.V);
+  formPhoto = undefined; formAlbum = id ? [...(D.album[id] || [])] : []; formLevel = level(id || U.V);
   $('fPriv').hidden = id !== U.V;
   renderFormMedia();
   $('ov').hidden = false; sync(); $('fNome').focus();
@@ -764,35 +821,138 @@ $('frm').onsubmit = e => {
     U.sel = pid; msg = `${first(pid)} foi adicionado(a) à árvore.`;
   } else Object.assign(P(formId), data);
   const tid = formNew ? U.sel : formId;
+  const before = [D.photos[tid]].concat(D.album[tid] || []).filter(Boolean);
   if (formPhoto !== undefined) { if (formPhoto) D.photos[tid] = formPhoto; else delete D.photos[tid]; }
   D.album[tid] = formAlbum; if (!formAlbum.length) delete D.album[tid];
   if (tid === U.V) P(tid).vis = {nivel: formLevel};
+  const after = new Set([D.photos[tid]].concat(D.album[tid] || []));
+  before.filter(v => !after.has(v)).forEach(dropPhoto);
   closeForm(); render(); save(); toast(msg);
 };
 
-/* ---------- salvamento no aparelho ---------- */
-const KEY = 'arvore-genealogica';
+/* ---------- salvamento na nuvem ---------- */
 function setStatus(t, cls){ const el = $('status'); el.textContent = t; el.className = 'status' + (cls ? ' ' + cls : ''); }
-const valid = (d) => d && d.v === 2 && d.people && d.people.eu && d.fams;
-function loadData(){ try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (valid(d)) D = {...fresh(), ...d}; } catch (_) {} }
+const SECS = ['people', 'fams', 'photos', 'album'];
+function diffPaths(base, cur){
+  const up = {};
+  for (const s of SECS) {
+    const a = base[s] || {}, b = cur[s] || {};
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      if (!(k in b)) up[`${s}.${k}`] = deleteField();
+      else if (stable(a[k]) !== stable(b[k])) up[`${s}.${k}`] = clone(b[k]);
+    }
+  }
+  return up;
+}
 function save(){
-  try { localStorage.setItem(KEY, JSON.stringify(D)); setStatus('Salvo no aparelho', 'ok'); }
-  catch (_) { setStatus('Não salvou', 'err'); toast('Não foi possível salvar. O espaço do aparelho pode estar cheio.'); }
+  if (!TREE_REF) return;
+  const up = diffPaths(BASE, D);
+  if (!Object.keys(up).length) return;
+  BASE = clone(D);
+  setStatus(navigator.onLine ? 'Salvando…' : 'Sem internet · envia depois', 'wait');
+  updateDoc(TREE_REF, up).catch(err => {
+    toast(err && err.code === 'permission-denied' ? 'Você não tem permissão para essa mudança.' : 'Não foi possível salvar. Tente de novo.');
+  });
+}
+function applyData(d){
+  TDATA = d;
+  D = {v: 2, people: clone(d.people) || {}, fams: clone(d.fams) || {}, photos: clone(d.photos) || {}, album: clone(d.album) || {}};
+  if (!D.people.eu) D.people.eu = {name: '', g: 'n', st: 'conta'};
+  BASE = clone(D);
+  ME = (d.membros && d.membros[UID]) || 'eu';
+  U.V = ME;
+}
+function stopTree(){ if (unsubTree) { unsubTree(); unsubTree = null; } TREE = TREE_REF = TDATA = null; lastS = ''; firstSnap = true; URLS.clear(); }
+function openTree(id){
+  stopTree();
+  TREE = id; TREE_REF = doc(db, 'arvores', id);
+  try { localStorage.setItem('arvore-id-' + UID, id); } catch (_) {}
+  gate('loading', 'Abrindo a árvore…');
+  unsubTree = onSnapshot(TREE_REF, {includeMetadataChanges: true}, snap => {
+    if (!snap.exists()) {
+      if (snap.metadata.fromCache) return;
+      try { localStorage.removeItem('arvore-id-' + UID); } catch (_) {}
+      stopTree(); findTree(auth.currentUser); return;
+    }
+    const m = snap.metadata;
+    setStatus(m.hasPendingWrites ? (navigator.onLine ? 'Salvando…' : 'Sem internet · envia depois') : m.fromCache ? 'Sem internet' : 'Sincronizado', m.hasPendingWrites || m.fromCache ? 'wait' : 'ok');
+    const d = snap.data(), s = stable(d);
+    if (s === lastS) return;
+    lastS = s; applyData(d);
+    gate(null);
+    render(); loadPhotos();
+    if (firstSnap) { firstSnap = false; center(); }
+  }, err => {
+    try { localStorage.removeItem('arvore-id-' + UID); } catch (_) {}
+    stopTree();
+    if (err && err.code === 'permission-denied') findTree(auth.currentUser);
+    else gate('erro', 'Não foi possível abrir a árvore. Verifique a internet e tente de novo.');
+  });
+}
+addEventListener('online', () => setStatus('Sincronizando…', 'wait'));
+addEventListener('offline', () => setStatus('Sem internet', 'wait'));
+
+/* ---------- dados antigos deste aparelho (versão sem login) ---------- */
+const LKEY = 'arvore-genealogica';
+const valid = (d) => d && d.v === 2 && d.people && d.people.eu && d.fams;
+function loadLocal(){ try { if (localStorage.getItem('arvore-migrada')) return null; const d = JSON.parse(localStorage.getItem(LKEY) || 'null'); return valid(d) && (Object.keys(d.people).length > 1 || d.people.eu.name) ? d : null; } catch (_) { return null; } }
+function idbGet(key){
+  return new Promise(ok => {
+    try {
+      const r = indexedDB.open('arvore-fotos', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('fotos');
+      r.onerror = () => ok(null);
+      r.onsuccess = () => { try { const g = r.result.transaction('fotos').objectStore('fotos').get(key); g.onsuccess = () => ok(g.result || null); g.onerror = () => ok(null); } catch (_) { ok(null); } };
+    } catch (_) { ok(null); }
+  });
+}
+/* convites e contas "simulados" da versão antiga viram perfis sem conta */
+function normalize(src0){
+  const d = {...fresh(), ...clone(src0)};
+  for (const [pid, p] of Object.entries(d.people)) {
+    delete p.adm; delete p.inv;
+    p.st = pid === 'eu' ? 'conta' : 'estatico';
+  }
+  return d;
+}
+/* sobe fotos (data URL ou Blob) e devolve photos/album com os novos ids */
+async function uploadPhotos(d, getData, progress){
+  const map = {}, all = refsOf(d);
+  let i = 0;
+  for (const old of all) {
+    progress && progress(++i, all.length);
+    try {
+      const raw = await getData(old); if (!raw) continue;
+      const blob = typeof raw === 'string' ? await (await fetch(raw)).blob() : raw;
+      const url = await toJpeg(blob);
+      const r = putPhoto(url, 'eu'); await r.p; map[old] = r.id;
+    } catch (_) {}
+  }
+  const photos = {}, album = {};
+  for (const [pid, v] of Object.entries(d.photos || {})) if (map[v]) photos[pid] = map[v];
+  for (const [pid, arr] of Object.entries(d.album || {})) { const a = (arr || []).map(v => map[v]).filter(Boolean); if (a.length) album[pid] = a; }
+  return {photos, album, n: Object.keys(map).length};
 }
 
 /* ---------- backup e importação ---------- */
-function openBackup(){ $('bMsg').textContent = ''; $('bTxt').value = ''; $('bov').hidden = false; sync(); }
+function openBackup(){
+  const can = isOwner() && TDATA && (TDATA.uids || []).length === 1;
+  $('bImp').hidden = !can; $('bNoImp').hidden = can;
+  $('bMsg').textContent = ''; $('bTxt').value = ''; $('bov').hidden = false; sync();
+}
 function closeBackup(){ $('bov').hidden = true; sync(); }
 $('bNo').onclick = closeBackup;
 $('bov').addEventListener('click', e => { if (e.target === $('bov')) closeBackup(); });
 $('bov').addEventListener('keydown', e => { if (e.key === 'Escape') closeBackup(); });
-const toData = (b) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(b); });
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 $('bExp').onclick = async () => {
   const btn = $('bExp'); btn.disabled = true; $('bMsg').textContent = 'Preparando backup…';
   try {
     const fotos = {};
-    for (const v of refs()) { try { const b = await idb('readonly', s => s.get(v)); if (b) fotos[v] = await toData(b); } catch (_) {} }
+    for (const v of refs()) {
+      if (!URLS.has(v)) { try { const s = await getDoc(doc(TREE_REF, 'fotos', v)); if (s.exists()) URLS.set(v, s.data().d); } catch (_) {} }
+      if (URLS.has(v)) fotos[v] = URLS.get(v);
+    }
     const nm = `arvore-backup-${today()}.json`;
     const file = new File([JSON.stringify({app: 'arvore-genealogica', data: D, fotos})], nm, {type: 'application/json'});
     if (navigator.canShare && navigator.canShare({files: [file]})) {
@@ -812,21 +972,17 @@ function importText(txt){
   if (!valid(d)) { $('bMsg').textContent = 'Não encontrei uma árvore nesse conteúdo. Copie de novo e cole o texto inteiro.'; return; }
   const fotos = (o.fotos && typeof o.fotos === 'object') ? o.fotos : {};
   const n = Object.keys(d.people).length, nf = Object.keys(fotos).length;
-  askConfirm('Substituir a árvore deste aparelho?', `O backup tem ${n} ${n === 1 ? 'pessoa' : 'pessoas'} e ${nf} ${nf === 1 ? 'foto' : 'fotos'}. A árvore que está neste aparelho agora será substituída.`, 'Substituir', async () => {
-    $('bMsg').textContent = 'Importando…';
-    const okF = new Set();
-    for (const [k, v] of Object.entries(fotos)) {
-      if (typeof v !== 'string' || !v.startsWith('data:image/')) continue;
-      try { const b = await (await fetch(v)).blob(); await idb('readwrite', s => s.put(b, k)); okF.add(k); } catch (_) {}
-    }
-    const nd = {...fresh(), ...JSON.parse(JSON.stringify(d))};
-    for (const k in nd.photos) if (!okF.has(nd.photos[k])) delete nd.photos[k];
-    for (const k in nd.album) { nd.album[k] = (nd.album[k] || []).filter(v => okF.has(v)); if (!nd.album[k].length) delete nd.album[k]; }
-    URLS.forEach(u => URL.revokeObjectURL(u)); URLS.clear();
-    D = nd; U.sel = null; U.V = 'eu'; U.mode = 'ver'; cardMode = null;
-    save(); await loadPhotos();
-    $('bMsg').textContent = ''; closeBackup(); render(); center();
-    toast(`Árvore importada: ${n} ${n === 1 ? 'pessoa' : 'pessoas'} e ${okF.size} ${okF.size === 1 ? 'foto' : 'fotos'}.`);
+  askConfirm('Substituir a árvore?', `O backup tem ${n} ${n === 1 ? 'pessoa' : 'pessoas'} e ${nf} ${nf === 1 ? 'foto' : 'fotos'}. A árvore atual será substituída na nuvem.`, 'Substituir', async () => {
+    if (!navigator.onLine) { $('bMsg').textContent = 'Para importar é preciso estar com internet.'; return; }
+    const nd = normalize(d);
+    const old = refs();
+    const up = await uploadPhotos(nd, v => fotos[v], (i, t) => { $('bMsg').textContent = `Enviando foto ${i} de ${t}…`; });
+    try {
+      await updateDoc(TREE_REF, {people: nd.people, fams: nd.fams, photos: up.photos, album: up.album});
+      old.forEach(dropPhoto);
+      $('bMsg').textContent = ''; closeBackup(); U.sel = null; firstSnap = true;
+      toast(`Árvore importada: ${n} ${n === 1 ? 'pessoa' : 'pessoas'} e ${up.n} ${up.n === 1 ? 'foto' : 'fotos'}.`);
+    } catch (_) { $('bMsg').textContent = 'Não foi possível importar.'; }
   });
 }
 $('bPaste').onclick = () => { const t = $('bTxt').value; if (!t.trim()) { $('bTxt').focus(); $('bMsg').textContent = 'Cole o texto antes de importar.'; return; } importText(t); };
@@ -837,15 +993,173 @@ $('fBackup').onchange = async e => {
   try { importText(await fl.text()); } catch (_) { $('bMsg').textContent = 'Não foi possível ler o arquivo.'; }
 };
 
-/* ---------- início ---------- */
-loadData();
-render(); center();
-setStatus(ids().length > 1 || P('eu').name ? 'Salvo no aparelho' : 'Neste aparelho', 'ok');
-if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-loadPhotos().then(() => render());
+/* ---------- entrada (login) ---------- */
+const AUTH_ERR = {
+  'auth/invalid-credential': 'E-mail ou senha incorretos.', 'auth/wrong-password': 'E-mail ou senha incorretos.', 'auth/user-not-found': 'E-mail ou senha incorretos.',
+  'auth/invalid-login-credentials': 'E-mail ou senha incorretos.', 'auth/email-already-in-use': 'Já existe uma conta com esse e-mail. Use "Entrar".',
+  'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.', 'auth/invalid-email': 'E-mail inválido.', 'auth/missing-password': 'Digite a senha.',
+  'auth/too-many-requests': 'Muitas tentativas. Espere alguns minutos e tente de novo.', 'auth/network-request-failed': 'Sem internet. Conecte-se e tente de novo.',
+  'auth/unauthorized-domain': 'Este endereço não está autorizado no Firebase (Authentication > Configurações > Domínios autorizados).',
+  'auth/operation-not-allowed': 'Esse tipo de login não está ativado no Firebase.', 'auth/user-disabled': 'Esta conta foi desativada.'
+};
+const authMsg = (e) => AUTH_ERR[e && e.code] || `Não foi possível entrar (${(e && e.code) || 'erro'}).`;
+let gMode = 'entrar', gInvite = null, gLocal = null;
+const GLOGO = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+function gate(state, extra){
+  const g = $('gate'), b = $('gBody');
+  if (!state) { g.hidden = true; return; }
+  g.hidden = false;
+  const u = auth.currentUser, em = esc(u && u.email || '');
+  if (state === 'loading') b.innerHTML = `<div class="spin" role="status" aria-label="Carregando"></div><p style="text-align:center;color:var(--mut)">${esc(extra || 'Carregando…')}</p>`;
+  else if (state === 'login') {
+    const up = gMode === 'criar';
+    b.innerHTML = `<button class="btn gbtn" data-g="google">${GLOGO}Entrar com Google</button>
+      <div class="or">ou com e-mail</div>
+      <form id="gForm" class="gstk" novalidate>
+        ${up ? '<div><label for="gNome">Seu nome</label><input class="field" id="gNome" autocomplete="name" style="margin:0"></div>' : ''}
+        <div><label for="gEmail">E-mail</label><input class="field" id="gEmail" type="email" inputmode="email" autocomplete="email" style="margin:0"></div>
+        <div><label for="gSenha">Senha${up ? ' (mínimo 6 caracteres)' : ''}</label><input class="field" id="gSenha" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" style="margin:0"></div>
+        <button class="btn" type="submit">${up ? 'Criar conta' : 'Entrar'}</button>
+      </form>
+      <div class="glinks"><button class="lk" data-g="toggle">${up ? 'Já tenho conta' : 'Criar conta com e-mail'}</button>${up ? '' : '<button class="lk" data-g="reset">Esqueci minha senha</button>'}</div>
+      <p class="gmsg" id="gMsg" role="status">${esc(extra || '')}</p>`;
+    if (gEmailKeep) $('gEmail').value = gEmailKeep;
+  }
+  else if (state === 'verify') b.innerHTML = `<p>Enviamos um link de confirmação para <b>${em}</b>. Abra o e-mail (veja também o spam), toque no link e volte aqui.</p>
+      <div class="gstk"><button class="btn" data-g="checkv">Já confirmei</button><button class="btn o" data-g="resend">Reenviar e-mail</button><button class="lk" data-g="out">Sair e usar outra conta</button></div>
+      <p class="gmsg" id="gMsg" role="status">${esc(extra || '')}</p>`;
+  else if (state === 'setup') {
+    const inv = gInvite, loc = gLocal, n = loc ? Object.keys(loc.people).length : 0;
+    b.innerHTML = (inv ? `<p><b>${esc(inv.de)}</b> convidou você para a árvore da família, no perfil de <b>${esc(inv.nome)}</b>.</p><div class="gstk"><button class="btn" data-g="accept">Aceitar convite</button></div><div class="or">ou</div>`
+        : `<p>Você entrou como <b>${em}</b>, mas ainda não participa de nenhuma árvore.</p><p class="small" style="margin:-6px 0 16px">Se um parente vai te convidar, peça para usar exatamente este e-mail. Depois toque em "Procurar convite de novo".</p>`) +
+      `<div class="gstk">${loc ? `<button class="btn${inv ? ' o' : ''}" data-g="createLocal">Criar minha árvore com os dados deste aparelho (${n} ${n === 1 ? 'pessoa' : 'pessoas'})</button>` : ''}
+        <button class="btn${inv || loc ? ' o' : ''}" data-g="create">Criar uma árvore nova</button>
+        ${inv ? '' : '<button class="btn o" data-g="recheck">Procurar convite de novo</button>'}
+        <button class="lk" data-g="out">Sair e usar outra conta</button></div>
+      <p class="gmsg" id="gMsg" role="status">${esc(extra || '')}</p>`;
+  }
+  else if (state === 'erro') b.innerHTML = `<p>${esc(extra || 'Algo deu errado.')}</p><div class="gstk"><button class="btn" data-g="retry">Tentar de novo</button><button class="lk" data-g="out">Sair</button></div>`;
+}
+let gEmailKeep = '';
+const gMsg = (t, ok) => { const m = $('gMsg'); if (m) { m.textContent = t; m.className = 'gmsg' + (ok ? ' ok' : ''); } };
+const busy = (el, on) => { if (el) el.disabled = on; };
+$('gBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  const a = b.dataset.g;
+  if (a === 'google') {
+    const p = new GoogleAuthProvider(); p.setCustomParameters({prompt: 'select_account'});
+    busy(b, true); gMsg('');
+    try { await signInWithPopup(auth, p); }
+    catch (err) {
+      if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/web-storage-unsupported'].includes(err.code)) { try { await signInWithRedirect(auth, p); } catch (e2) { gMsg(authMsg(e2)); } }
+      else if (!['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled'].includes(err.code)) gMsg(authMsg(err));
+    }
+    busy(b, false);
+  }
+  else if (a === 'toggle') { gEmailKeep = $('gEmail').value; gMode = gMode === 'criar' ? 'entrar' : 'criar'; gate('login'); }
+  else if (a === 'reset') {
+    const em = $('gEmail').value.trim();
+    if (!em) { $('gEmail').focus(); gMsg('Digite seu e-mail acima e toque de novo em "Esqueci minha senha".'); return; }
+    try { await sendPasswordResetEmail(auth, em); gMsg('Se existir uma conta com esse e-mail, enviamos um link para criar uma nova senha.', true); }
+    catch (err) { gMsg(authMsg(err)); }
+  }
+  else if (a === 'checkv') {
+    busy(b, true);
+    try { await auth.currentUser.reload(); await auth.currentUser.getIdToken(true); } catch (_) {}
+    busy(b, false);
+    if (auth.currentUser && auth.currentUser.emailVerified) findTree(auth.currentUser); else gMsg('Ainda não aparece como confirmado. Toque no link do e-mail e tente de novo.');
+  }
+  else if (a === 'resend') { try { await sendEmailVerification(auth.currentUser); gMsg('E-mail reenviado.', true); } catch (err) { gMsg(authMsg(err)); } }
+  else if (a === 'out') signOut(auth);
+  else if (a === 'retry') findTree(auth.currentUser);
+  else if (a === 'recheck') findTree(auth.currentUser);
+  else if (a === 'accept') acceptInvite(b);
+  else if (a === 'create' || a === 'createLocal') createTree(a === 'createLocal' ? gLocal : null, b);
+});
+$('gBody').addEventListener('submit', async e => {
+  if (e.target.id !== 'gForm') return;
+  e.preventDefault();
+  const em = $('gEmail').value.trim(), pw = $('gSenha').value, btn = e.target.querySelector('[type=submit]');
+  if (!em) { $('gEmail').focus(); gMsg('Digite seu e-mail.'); return; }
+  busy(btn, true); gMsg('');
+  try {
+    if (gMode === 'criar') {
+      const nome = $('gNome').value.trim();
+      if (!nome) { $('gNome').focus(); gMsg('Digite seu nome.'); busy(btn, false); return; }
+      const cred = await createUserWithEmailAndPassword(auth, em, pw);
+      await updateProfile(cred.user, {displayName: nome});
+      await sendEmailVerification(cred.user);
+      gate('verify');
+    } else await signInWithEmailAndPassword(auth, em, pw);
+  } catch (err) { gMsg(authMsg(err)); }
+  busy(btn, false);
+});
+
+const needsVerify = (u) => !u.emailVerified && u.providerData.some(p => p.providerId === 'password');
+async function findTree(u){
+  if (!u) return;
+  UID = u.uid;
+  if (needsVerify(u)) { gate('verify'); return; }
+  let saved = null; try { saved = localStorage.getItem('arvore-id-' + u.uid); } catch (_) {}
+  if (saved) { openTree(saved); return; }
+  gate('loading', 'Procurando sua árvore…');
+  try {
+    const q = await getDocs(query(collection(db, 'arvores'), where('uids', 'array-contains', u.uid)));
+    if (!q.empty) { openTree(q.docs[0].id); return; }
+    gInvite = null;
+    const em = (u.email || '').toLowerCase();
+    if (em) { try { const s = await getDoc(doc(db, 'convites', em)); if (s.exists()) gInvite = s.data(); } catch (_) {} }
+    gLocal = loadLocal();
+    gate('setup');
+  } catch (err) {
+    gate('erro', err && err.code === 'permission-denied' ? 'O banco recusou o acesso. Confira se as regras do Firestore foram publicadas.' : 'Não foi possível procurar sua árvore. Verifique a internet e tente de novo.');
+  }
+}
+async function acceptInvite(btn){
+  const u = auth.currentUser, inv = gInvite; if (!u || !inv) return;
+  busy(btn, true); gMsg('Entrando na árvore…', true);
+  try {
+    await updateDoc(doc(db, 'arvores', inv.arvore), {[`membros.${u.uid}`]: inv.pid, uids: arrayUnion(u.uid), [`people.${inv.pid}.st`]: 'conta', [`people.${inv.pid}.inv`]: deleteField()});
+    deleteDoc(doc(db, 'convites', (u.email || '').toLowerCase())).catch(() => {});
+    openTree(inv.arvore);
+    toast('Convite aceito. Bem-vindo(a) à árvore!');
+  } catch (err) {
+    busy(btn, false);
+    gMsg(err && err.code === 'permission-denied' ? 'Este convite não vale mais. Peça um novo convite.' : 'Não foi possível aceitar. Verifique a internet.');
+  }
+}
+async function createTree(local, btn){
+  const u = auth.currentUser; if (!u) return;
+  if (!navigator.onLine) { gMsg('Para criar a árvore é preciso estar com internet.'); return; }
+  busy(btn, true); gMsg('Criando a árvore…', true);
+  const base = local ? normalize(local) : fresh();
+  if (!base.people.eu.name && u.displayName) base.people.eu.name = u.displayName;
+  const ref = doc(collection(db, 'arvores'));
+  try {
+    await setDoc(ref, {v: 2, owner: u.uid, uids: [u.uid], membros: {[u.uid]: 'eu'}, people: base.people, fams: base.fams, photos: {}, album: {}});
+    if (local) {
+      TREE_REF = ref; UID = u.uid;
+      const up = await uploadPhotos(base, idbGet, (i, t) => gMsg(`Enviando foto ${i} de ${t}…`, true));
+      if (up.n) await updateDoc(ref, {photos: up.photos, album: up.album});
+      try { localStorage.setItem('arvore-migrada', '1'); } catch (_) {}
+    }
+    openTree(ref.id);
+    toast(local ? 'Sua árvore foi levada para a nuvem.' : 'Árvore criada.');
+  } catch (err) {
+    busy(btn, false);
+    gMsg(err && err.code === 'permission-denied' ? 'O banco recusou. Confira se as regras do Firestore foram publicadas.' : 'Não foi possível criar a árvore. Verifique a internet.');
+  }
+}
+
+getRedirectResult(auth).catch(err => { gate('login', authMsg(err)); });
+onAuthStateChanged(auth, u => {
+  stopTree(); U.sel = null; U.mode = 'ver';
+  if (!u) { UID = null; gMode = 'entrar'; gate('login'); return; }
+  findTree(u);
+});
+
 addEventListener('resize', () => placeCard());
 if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-}
 </script>
 </body>
 </html>
