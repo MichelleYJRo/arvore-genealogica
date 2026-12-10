@@ -1,6 +1,6 @@
 // Guarda o app no celular para abrir sem internet.
 // Ao mudar index.html, aumente o número da versão para o celular baixar a nova.
-const CACHE = 'arvore-genealogica-v7';
+const CACHE = 'arvore-genealogica-v8';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
