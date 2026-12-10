@@ -41,6 +41,7 @@ nav.open .note{display:block}
 main{flex:1;display:flex;flex-direction:column}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
 h1{margin:0;font-size:22px;line-height:1.1}
+.ttl{display:flex;align-items:center;gap:8px}.ib.me{display:none}
 .sub{margin:2px 0 0;font-size:13px;color:var(--mut)}
 .seg{display:flex;padding:3px;border-radius:999px;background:#f1eaf4}
 .seg button{height:38px;padding:0 16px;border:0;border-radius:999px;font-size:14px;font-weight:600;background:transparent;color:var(--deep)}
@@ -158,17 +159,15 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
  .nb{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;height:56px;padding:0 2px;font-size:10.5px;line-height:1.1;border-radius:12px}
  .nb .t,nav.open .nb .t{opacity:1;max-width:100%;overflow:hidden;text-overflow:ellipsis}
  .toast{bottom:84px}
- /* celular: topo compacto em duas linhas alinhadas (título + status / modo + zoom) */
- header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 10px;padding:8px 12px}
- header>div:first-child{min-width:0}
- h1{font-size:17px}.hide-s{display:none}
+ /* celular: "Minha árvore" + Eu à esquerda, Visualizar/Editar à direita; sem + e − (zoom com dois dedos) */
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:8px 12px}
+ header>div:first-child{min-width:0;grid-row:1/3}
+ h1{font-size:17px}.hide-s,.tb{display:none}
+ .ib.me{display:inline-flex;align-items:center;min-width:0;height:28px;padding:0 10px;font-size:13px;border-radius:8px}
  .sub{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .status{font-size:11px;padding:3px 8px;justify-self:end}
- .tb{justify-self:end}
- .seg{justify-self:start}
+ .seg{grid-column:2;grid-row:1}
  .seg button{height:30px;padding:0 13px;font-size:13px}
- .tb{gap:5px}
- .ib{min-width:36px;height:36px;padding:0 10px;font-size:14px}
+ .status{grid-column:2;grid-row:2;justify-self:end;font-size:11px;padding:2px 8px}
  .banner{padding:8px 12px;font-size:13px}
  .card{left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;max-height:60%}
  .legend{left:10px;bottom:10px;gap:10px;font-size:12px}
@@ -190,7 +189,7 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
   <main>
     <header>
       <div style="flex:1 1 200px">
-        <h1>Minha árvore</h1>
+        <div class="ttl"><h1>Minha árvore</h1><button class="ib me" id="ctrS" aria-label="Centralizar em mim">Eu</button></div>
         <p class="sub" id="sub">Arraste para navegar</p>
       </div>
       <span class="status" id="status" role="status">Carregando…</span>
@@ -678,7 +677,7 @@ $('navItems').onclick = (e) => {
 $('mVer').onclick = () => { U.mode = 'ver'; render(); };
 $('mEd').onclick = () => { U.mode = 'editar'; render(); };
 $('zi').onclick = () => zoom(1.2); $('zo').onclick = () => zoom(1 / 1.2);
-$('ctr').onclick = () => { U.sel = U.V; render(); center(); };
+$('ctr').onclick = $('ctrS').onclick = () => { U.sel = U.V; render(); center(); };
 $('eProf').onclick = () => { U.sel = U.V; render(); openForm(U.V); };
 $('eAdd').onclick = () => { U.mode = 'editar'; U.sel = U.V; render(); center(); };
 
