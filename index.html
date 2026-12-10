@@ -149,7 +149,15 @@ dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
 .spin{width:28px;height:28px;margin:6px auto 14px;border-radius:50%;border:3px solid #eadcf0;border-top-color:var(--acc);animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(max-width:700px){
- nav{width:60px;padding:10px 6px}nav.open{width:220px}.nb{padding:0 10px}
+ /* celular: menu vira barra na parte de baixo, com ícone e nome */
+ .app{flex-direction:column}
+ main{min-height:0}
+ nav,nav.open{order:2;width:auto;flex-direction:row;padding:4px 2px;border-top:1px solid rgba(255,255,255,.1)}
+ .tog,.sep,nav .note,nav.open .note{display:none}
+ #navItems{flex:1;flex-direction:row!important;justify-content:space-around;gap:0!important}
+ .nb{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;height:56px;padding:0 2px;font-size:10.5px;line-height:1.1;border-radius:12px}
+ .nb .t,nav.open .nb .t{opacity:1;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .toast{bottom:84px}
  header{padding:12px 14px}h1{font-size:19px}.hide-s{display:none}
  .card{left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;max-height:60%}
  .legend{left:10px;bottom:10px;gap:10px;font-size:12px}
